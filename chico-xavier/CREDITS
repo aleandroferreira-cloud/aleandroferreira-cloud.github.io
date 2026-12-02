@@ -1,0 +1,11 @@
+Chico Xavier — "Três lições" (30 s)
+
+Software and assets used in this film (all code-drawn; no stock footage, no video generation):
+- Narration: Kokoro TTS (kokoro-onnx), voice pm_alex, Apache-2.0 — model files: github.com/thewh1teagle/kokoro-onnx (see ~/lemo-opuscar/core/tts/KOKORO-SOURCES.md)
+- Speech check / word timings: faster-whisper (MIT), model "small" (OpenAI Whisper, MIT)
+- Fonts (SIL Open Font License 1.1, via @fontsource): Alfa Slab One, Oleo Script (Bold), Jost (500, 600)
+- Music, sound effects and room tone: synthesized with numpy/scipy in mix.py (original, no samples)
+- Rendering: headless Chromium via Playwright (Apache-2.0); muxing/mastering: ffmpeg
+- The character is an original geometric cartoon drawing made in code, not a portrait or photograph.
+
+The facts in the film are listed in FACTS.md. You are responsible for the materials and claims you publish.

@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Chico Xavier — três lições</title>
+<style>
+@font-face{font-family:Alfa;src:url(fonts/alfa.woff2)}
+@font-face{font-family:Oleo;src:url(fonts/oleo.woff2)}
+@font-face{font-family:Jost;font-weight:500;src:url(fonts/jost500.woff2)}
+@font-face{font-family:Jost;font-weight:600;src:url(fonts/jost600.woff2)}
+html,body{margin:0;background:#2b2320;overflow:hidden}canvas{display:block}
+</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import { DUR, SC, STAMP, IRIS, IRIS_DELAY, WIPE, CAPS, events } from './timeline.js';
+const cv = document.getElementById('c'), X = cv.getContext('2d');
+const W = 1920, H = 1080;
+window.DUR = DUR; window.EV = events();
+
+// ---------- palette ----------
+const INK = '#2b2320', PAPER = '#f6ecd6', SKIN = '#eab98e', SUIT = '#2f3a5e', HAIR = '#4a3a36';
+const CORAL = '#e2674a', MUST = '#e3ab33', TURQ = '#3fa59e', PLUM = '#7a4a6b', POWD = '#8db7cf', OLIVE = '#8a9a3b';
+
+// ---------- small helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const ss = t => t * t * (3 - 2 * t);
+const eo = t => 1 - (1 - t) * (1 - t) * (1 - t);
+const eio = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const back = (t, s = 2.2) => { t = clamp(t); const c = t - 1; return 1 + (s + 1) * c * c * c + s * c * c; };
+const hs = n => { n = Math.sin(n * 127.1 + 311.7) * 43758.5453; return n - Math.floor(n); };
+const lerp = (a, b, t) => a + (b - a) * t;
+
+let T = 0, K = 0, OX = 3, OY = 3, SEED = 0;     // time, twos index, register offset, shape counter
+function setClock(t, still = false) {
+  T = t; K = still ? 999 : Math.floor(t * 12);
+  OX = 4 + (hs(K * 1.7) - .5) * 3; OY = 4 + (hs(K * 2.9 + 5) - .5) * 3;
+}
+
+// ---------- the cel look: colour printed off its ink line ----------
+function pathOf(fn) { X.beginPath(); fn(X); }
+function ink(fn, lw = 4, seed = ++SEED) {
+  const w = lw * (0.82 + 0.36 * hs(seed * 3.1 + Math.floor(K / 6)));
+  X.save(); X.lineJoin = 'round'; X.lineCap = 'round'; X.strokeStyle = INK;
+  X.setLineDash([180 + hs(seed) * 140, 4 + hs(seed + 9) * 9, 90 + hs(seed + 3) * 90, 3 + hs(seed + 5) * 6]);
+  X.lineDashOffset = hs(seed + 1) * 400;
+  X.lineWidth = w; pathOf(fn); X.stroke(); X.restore();
+}
+function cel(fn, fill, lw = 4, o = 1) {
+  if (fill) { X.save(); X.translate(OX * o, OY * o); X.fillStyle = fill; pathOf(fn); X.fill(); X.restore(); }
+  if (lw) ink(fn, lw);
+}
+const ell = (x, y, rx, ry) => c => { c.moveTo(x + rx, y); c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); };
+const rect = (x, y, w, h, r = 0) => c => { if (r) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h); };
+const poly = pts => c => { c.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]); c.closePath(); };
+function star4(cx, cy, r, rot = 0) { return c => { for (let i = 0; i < 8; i++) { const a = rot + i * Math.PI / 4, rr = i % 2 ? r * .28 : r; c[i ? 'lineTo' : 'moveTo'](cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } c.closePath(); }; }
+function starburst(cx, cy, r1, r2, n, rot = 0) { return c => { for (let i = 0; i < n * 2; i++) { const a = rot + i * Math.PI / n, rr = i % 2 ? r1 : r2; c[i ? 'lineTo' : 'moveTo'](cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } c.closePath(); }; }
+function rays(cx, cy, n, r, rot, col, alpha = .5) {
+  X.save(); X.fillStyle = col; X.globalAlpha = alpha;
+  for (let i = 0; i < n; i++) { const a = rot + i * 2 * Math.PI / n, w = Math.PI / n * .55; X.beginPath(); X.moveTo(cx, cy); X.lineTo(cx + Math.cos(a - w) * r, cy + Math.sin(a - w) * r); X.lineTo(cx + Math.cos(a + w) * r, cy + Math.sin(a + w) * r); X.closePath(); X.fill(); }
+  X.restore();
+}
+function grainPaper() {   // light paper grain, deterministic per twos tick
+  X.save(); X.globalAlpha = .05; X.fillStyle = INK;
+  for (let i = 0; i < 260; i++) { const x = hs(i * 1.3 + K * .01) * W, y = hs(i * 2.1 + 7) * H; X.fillRect(x, y, 2, 2); }
+  X.restore();
+}
+
+// ---------- type ----------
+function text2(str, x, y, size, font, col, plate, align = 'center', clip = 1) {
+  X.save(); X.font = `${size}px ${font}`; X.textAlign = align; X.textBaseline = 'alphabetic';
+  if (clip < 1) { const w = X.measureText(str).width, x0 = align === 'center' ? x - w / 2 : x; X.beginPath(); X.rect(x0 - 20, y - size * 1.2, w * clip + 20, size * 1.8); X.clip(); }
+  if (plate) { X.fillStyle = plate; X.fillText(str, x + OX * 1.1, y + OY * 1.1); }
+  X.fillStyle = col; X.fillText(str, x, y); X.restore();
+}
+function textW(str, size, font) { X.save(); X.font = `${size}px ${font}`; const w = X.measureText(str).width; X.restore(); return w; }
+
+// ---------- the presenter: a held drawing, only hands move ----------
+function ik(S, Tg, a, b) {
+  let dx = Tg[0] - S[0], dy = Tg[1] - S[1], d = Math.hypot(dx, dy); d = Math.min(d, a + b - .5);
+  const ang = Math.atan2(dy, dx), A = Math.acos(clamp((a * a + d * d - b * b) / (2 * a * d), -1, 1));
+  const c1 = [S[0] + a * Math.cos(ang + A), S[1] + a * Math.sin(ang + A)], c2 = [S[0] + a * Math.cos(ang - A), S[1] + a * Math.sin(ang - A)];
+  return c1[1] > c2[1] ? c1 : c2;
+}
+function glove(p, a, open = 1) {
+  const [x, y] = p;
+  X.save(); X.translate(x, y); X.rotate(a);
+  for (const k of [-0.42, 0, 0.42]) { const fl = (20 + (k === 0 ? 5 : 0)) * (.5 + .5 * open); const fa = k * open; cel(c => { c.roundRect(10 + 6 * Math.cos(fa), -5 + 22 * Math.sin(fa) * 1, fl, 11, 6); }, PAPER, 3); }
+  cel(ell(0, 0, 25, 23), PAPER, 4);
+  cel(ell(8, 22 * (open > .3 ? 1 : .6), 9, 12), PAPER, 3);
+  X.restore();
+}
+function arm(S, Tg, handAngle, open = 1) {
+  const E = ik(S, Tg, 160, 150);
+  X.save(); X.lineCap = 'round'; X.lineJoin = 'round';
+  X.strokeStyle = INK; X.lineWidth = 50; X.beginPath(); X.moveTo(...S); X.lineTo(...E); X.lineTo(...Tg); X.stroke();
+  X.strokeStyle = SUIT; X.lineWidth = 40; X.translate(OX * .8, OY * .8); X.beginPath(); X.moveTo(...S); X.lineTo(...E); X.lineTo(...Tg); X.stroke();
+  X.restore();
+  glove(Tg, handAngle, open);
+}
+// pose: {l:[x,y,ang,open], r:[...]} in figure space (origin = neck base, y down), s = scale
+function presenter(px, py, s, pose, look = 0, defer = false) {
+  X.save(); X.translate(px, py); X.scale(s, s);
+  // torso + shirt + tie
+  cel(poly([[-128, 70], [-104, 2], [-30, -10], [30, -10], [104, 2], [128, 70], [150, 900], [-150, 900]]), SUIT, 5);
+  cel(poly([[-30, -10], [30, -10], [0, 118]]), PAPER, 3);
+  cel(poly([[0, 8], [15, 34], [0, 150], [-15, 34]]), CORAL, 3);
+  // neck + head
+  cel(rect(-24, -48, 48, 52, 8), SKIN, 4);
+  cel(ell(-68, -100, 14, 20), SKIN, 3.5); cel(ell(68, -100, 14, 20), SKIN, 3.5);
+  cel(ell(0, -108, 68, 80), SKIN, 5);
+  // hair: a thin cap and a receding hairline
+  cel(c => { c.moveTo(-66, -112); c.bezierCurveTo(-72, -200, 72, -200, 66, -112); c.bezierCurveTo(60, -150, 30, -148, 0, -140); c.bezierCurveTo(-30, -148, -60, -150, -66, -112); c.closePath(); }, HAIR, 3.5);
+  // glasses
+  X.save(); X.translate(OX * .6, OY * .6); X.fillStyle = 'rgba(255,255,255,.35)';
+  for (const sx of [-30, 30]) { X.beginPath(); X.arc(sx, -104, 26, 0, 7); X.fill(); } X.restore();
+  ink(c => { c.moveTo(-4, -104); c.quadraticCurveTo(0, -112, 4, -104); }, 4);
+  for (const sx of [-30, 30]) ink(c => { c.arc(sx, -104, 26, 0, 7); }, 5);
+  ink(c => { c.moveTo(-56, -106); c.lineTo(-66, -108); c.moveTo(56, -106); c.lineTo(66, -108); }, 4);
+  // eyes (glance direction), brows, nose, smile
+  const blink = (K % 40) === 7 ? .2 : 1;
+  for (const sx of [-30, 30]) cel(ell(sx + look * 7, -104, 5.5, 6.5 * blink), INK, 0);
+  ink(c => { c.moveTo(-52, -140); c.quadraticCurveTo(-30, -150, -10, -141); c.moveTo(10, -141); c.quadraticCurveTo(30, -150, 52, -140); }, 4);
+  ink(c => { c.moveTo(2, -96); c.quadraticCurveTo(14, -74, -2, -70); }, 4);
+  ink(c => { c.moveTo(-26, -52); c.quadraticCurveTo(0, -30, 26, -52); }, 5);
+  X.save(); X.globalAlpha = .35; X.fillStyle = CORAL; X.beginPath(); X.ellipse(-46, -62, 14, 9, 0, 0, 7); X.ellipse(46, -62, 14, 9, 0, 0, 7); X.fill(); X.restore();
+  // arms last
+  X.restore();
+  const drawArms = () => {
+    X.save(); X.translate(px, py); X.scale(s, s);
+    const SL = [-104, 20], SR = [104, 20], loc = a => [(a[0] - px) / s, (a[1] - py) / s];
+    if (pose.l) arm(SL, loc(pose.l), pose.l[2] ?? 1.2, pose.l[3] ?? 1);
+    if (pose.r) arm(SR, loc(pose.r), pose.r[2] ?? 1.9, pose.r[3] ?? 1);
+    X.restore();
+  };
+  if (defer) return drawArms; drawArms();
+}
+
+// ---------- ornaments, UI ----------
+function sparkle(cx, cy, r, rot, col = MUST) { cel(star4(cx, cy, r, rot), col, 2.5); }
+function medallion(cx, cy, n, sc) {
+  if (sc <= 0) return;
+  X.save(); X.translate(cx, cy); X.scale(sc, sc);
+  cel(starburst(0, 0, 118, 150, 16, K * .02), MUST, 4);
+  cel(ell(0, 0, 112, 112), INK, 0);
+  X.fillStyle = PAPER; X.beginPath(); X.arc(0, 0, 100, 0, 7); X.fill();
+  X.font = '150px Alfa'; X.textAlign = 'center'; X.fillStyle = CORAL; X.fillText(String(n), OX * 1.2, 52 + OY * 1.2); X.fillStyle = INK; X.fillText(String(n), 0, 52);
+  X.restore();
+}
+function stepHeader(t, n, title, t0, col) {
+  const p = ss(seg(t, t0, t0 + .35)); if (p <= 0) return;
+  const x = lerp(-420, 70, eo(Math.round(p * 6) / 6)), y = 80;
+  X.save(); X.translate(x, y);
+  cel(ell(60, 60, 52, 52), INK, 0); X.fillStyle = PAPER; X.font = '70px Alfa'; X.textAlign = 'center'; X.fillText(String(n), 60, 84);
+  text2('LIÇÃO ' + n + ' DE 3', 132, 26, 26, 'Jost', INK, null, 'left');
+  X.font = '600 26px Jost';
+  text2(title, 132, 98, 70, 'Alfa', INK, col, 'left');
+  X.restore();
+}
+function tag(t, t0, t1, x, y, str, accent) {
+  if (t < t0 || t > t1) return;
+  const p = back(seg(t, t0, t0 + .28), 2.4); const w = textW(str, 40, 'Jost') + 100, h = 84;
+  X.save(); X.translate(x, y); X.scale(p, p);
+  cel(rect(-w / 2, -h / 2, w, h, 16), PAPER, 4);
+  cel(star4(-w / 2 + 34, 0, 16, K * .05), accent, 2.5);
+  text2(str, 24, 14, 40, 'Jost', INK, null);
+  X.restore();
+}
+function caption(t) {
+  for (const [a, b, str] of CAPS) {
+    if (t < a || t > b) continue;
+    const p = ss(seg(t, a, a + .2)) * (1 - ss(seg(t, b - .15, b)));
+    X.save(); X.globalAlpha = p; X.font = '500 44px Jost';
+    const w = X.measureText(str).width + 150, h = 86, y = 946 - (1 - p) * 14;
+    X.translate(W / 2, y);
+    cel(rect(-w / 2, -h / 2, w, h, 26), PAPER, 4);
+    cel(star4(-w / 2 + 40, 0, 16, K * .07), MUST, 2.5); cel(star4(w / 2 - 40, 0, 16, -K * .07), MUST, 2.5);
+    text2(str, 0, 15, 44, 'Jost', INK, null);
+    X.restore();
+  }
+}
+
+// ---------- backgrounds ----------
+function ground(tint, floor, horizonY = 780) {
+  X.fillStyle = tint; X.fillRect(-100, -100, W + 200, H + 200);
+  X.fillStyle = floor; X.fillRect(-100 + OX, horizonY + OY, W + 200, H);
+  ink(c => { c.moveTo(-100, horizonY); c.lineTo(W + 100, horizonY); }, 3.5);
+}
+function spiritSparkles(cx, cy, t, col) {
+  for (let i = 0; i < 5; i++) {
+    const ph = (t * .45 + i * .21) % 1, x = cx + (hs(i * 5.1) - .5) * 220 + Math.sin(t * 2 + i) * 14, y = cy - ph * 300;
+    X.save(); X.globalAlpha = Math.sin(ph * Math.PI); sparkle(x, y, 14 + hs(i) * 14, K * .06 + i, col); X.restore();
+  }
+}
+
+// ---------- scene 0: title ----------
+function scene0(t) {
+  const lt = t;
+  ground('#f2e0ba', '#e6c98f', 960);
+  rays(1330, 470, 28, 1500, lt * .06, MUST, .45);
+  // figure waves
+  const wv = Math.sin(K * .9) * 26;
+  presenter(1330, 560, 1.05, { l: [1150, 960, 1.4, 1], r: [1590 + wv * .5, 350, -1.2, 1] }, 0);
+  // kicker writes on, then the name stamps in
+  text2('três lições de uma vida', 150, 330, 78, 'Oleo', CORAL, INK, 'left', ss(seg(lt, .15, 1.0)));
+  const a = back(seg(lt, .35, .65)), b = back(seg(lt, .6, .9));
+  X.save(); X.translate(150, 540); X.scale(a, a); text2('CHICO', 0, 0, 210, 'Alfa', INK, CORAL, 'left'); X.restore();
+  X.save(); X.translate(150, 750); X.scale(b, b); text2('XAVIER', 0, 0, 210, 'Alfa', INK, TURQ, 'left'); X.restore();
+  if (lt > 1.8) { X.save(); X.globalAlpha = ss(seg(lt, 1.8, 2.2)); text2('Pedro Leopoldo, MG  ·  1910', 150, 850, 46, 'Jost', INK, null, 'left'); X.restore(); }
+  sparkle(1050, 250, 30, K * .05, CORAL); sparkle(1620, 220, 22, -K * .05, TURQ); sparkle(1740, 820, 26, K * .04, CORAL);
+}
+
+// ---------- scene 1: escrever ----------
+const SC1 = 5.35;
+function scribble(n, prog) {   // returns screen polyline of n lines, drawn up to prog (0..n)
+  const pts = [];
+  for (let l = 0; l < n; l++) {
+    const q = clamp(prog - l); if (q <= 0) break;
+    const y = 790 + l * 34, x0 = 505;
+    const m = Math.floor(q * 34);
+    for (let i = 0; i <= m; i++) pts.push([x0 + i * 8.6 + (l % 2) * 6, y + Math.sin(i * 1.9 + l) * 6 * (i % 2 ? 1 : -1) + hs(i + l * 40) * 3, l, i === 0]);
+  }
+  return pts;
+}
+function scene1(t) {
+  const lt = t - SC1;
+  ground('#f3b9a3', '#dc8f78', 780);
+  // book pile on the floor (right)
+  const nb = 1 + Math.min(6, Math.max(0, Math.floor((t - 6.4) / .85) + 1));
+  const cols = [PLUM, TURQ, MUST, CORAL, OLIVE, POWD, PLUM];
+  for (let i = 0; i < nb; i++) {
+    const age = t - (i ? 6.4 + (i - 1) * .85 : 5.5), p = i ? back(seg(age, 0, .22), 2.6) : 1;
+    const w = 330 - (i % 2) * 24, y = 780 - (i + 1) * 62 + (1 - p) * -90;
+    X.save(); X.globalAlpha = i ? clamp(age / .1) : 1;
+    cel(rect(1240 + (i % 2) * 12, y, w, 56, 6), cols[i % cols.length], 4);
+    cel(rect(1240 + (i % 2) * 12 + 14, y + 10, 8, 36, 2), PAPER, 0);
+    X.restore();
+  }
+  // figure behind the desk
+  const prog = clamp((t - 6.2) / 4.7) * 4;
+  const pts = scribble(4, prog), tip = pts.length ? pts[pts.length - 1] : [520, 800];
+  const wob = Math.sin(K * 2.2) * 3;
+  const armsDraw = presenter(660, 470, 1.0, { l: [470, 800, 2.4, .5], r: [tip[0] + 10, tip[1] - 12 + wob, 2.2, .3] }, .15, true);
+  // desk (front)
+  cel(rect(300, 745, 760, 360, 10), MUST, 5);
+  cel(rect(300, 745, 760, 26), '#c98f1c', 4);
+  // paper + the line being written
+  cel(poly([[470, 770], [880, 770], [900, 905], [450, 905]]), PAPER, 4);
+  if (pts.length > 1) {
+    X.save(); X.strokeStyle = INK; X.lineWidth = 3.4; X.lineCap = 'round'; X.beginPath();
+    for (let i = 0; i < pts.length; i++) { if (pts[i][3] || i === 0) X.moveTo(pts[i][0], pts[i][1]); else X.lineTo(pts[i][0], pts[i][1]); }
+    X.stroke(); X.restore();
+  }
+  armsDraw();
+  // pen in hand
+  X.save(); X.translate(tip[0] + 8, tip[1] - 10 + wob); X.rotate(-.9); cel(rect(-4, -70, 10, 78, 3), CORAL, 3); X.restore();
+  spiritSparkles(900, 360, t, MUST);
+  stepHeader(t, 1, 'Escrever', 5.6, CORAL);
+  tag(t, 6.9, 11.9, 1400, 330, '1º livro · 1932', TURQ);
+  tag(t, 8.4, 12.4, 1400, 440, '+ de 400 livros', CORAL);
+}
+
+// ---------- scene 2: doar ----------
+const SC2 = 12.05;
+function scene2(t) {
+  ground('#a7d6cd', '#73b5a9', 800);
+  // donation box (the product keeps one colour: plum)
+  const rec = t > 14.55 ? Math.sin((t - 14.55) * 22) * 10 * Math.exp(-(t - 14.55) * 6) : 0;
+  X.save(); X.translate(0, rec);
+  cel(rect(1120, 560, 440, 300, 12), PLUM, 5);
+  cel(rect(1100, 520, 480, 56, 10), '#92617f', 5);
+  ink(c => { c.moveTo(1250, 548); c.lineTo(1430, 548); }, 8);
+  cel(c => { c.moveTo(1340, 800); c.bezierCurveTo(1270, 750, 1270, 680, 1310, 680); c.bezierCurveTo(1330, 680, 1340, 695, 1340, 705); c.bezierCurveTo(1340, 695, 1350, 680, 1370, 680); c.bezierCurveTo(1410, 680, 1410, 750, 1340, 800); }, PAPER, 4);
+  X.restore();
+  // hand-over: pull back, fast reach, drop
+  const rest = [760, 560], back0 = [690, 600], slot = [1340, 500];
+  let hp, bookY = 0, showBook = true;
+  const a = seg(t, 13.35, 13.8), b = seg(t, 13.8, 14.3), d = seg(t, 14.3, 14.6), r = seg(t, 14.6, 15.4);
+  if (t < 13.35) hp = [rest[0] + Math.sin(K * .5) * 4, rest[1]];
+  else if (t < 13.8) hp = [lerp(rest[0], back0[0], ss(a)), lerp(rest[1], back0[1], ss(a))];
+  else if (t < 14.3) hp = [lerp(back0[0], 1180, eo(b)), lerp(back0[1], 470 - Math.sin(b * Math.PI) * 60, eo(b))];
+  else hp = [lerp(1180, 780, ss(r)), lerp(470, 560, ss(r))];
+  const bookAt = t < 14.3 ? [hp[0] + 40, hp[1] - 30] : [lerp(1180 + 40, slot[0], ss(d)), lerp(440, 520 + 130 * ss(d), ss(d))];
+  if (t > 14.6) showBook = false;
+  presenter(520, 470, 1.0, { l: [300, 760, 1.3, .4], r: [hp[0], hp[1], -.2, .7] }, .6);
+  if (showBook) { X.save(); X.translate(bookAt[0], bookAt[1]); X.rotate(-.25 + d * .5); cel(rect(-48, -32, 96, 70, 6), MUST, 4); cel(rect(-40, -24, 8, 54, 2), PAPER, 0); X.restore(); }
+  // coins -> stars burst after the thump
+  if (t > 14.55) for (let i = 0; i < 9; i++) {
+    const q = seg(t, 14.6 + i * .04, 15.9); if (q <= 0 || q >= 1) continue;
+    const ang = -Math.PI / 2 + (i - 4) * .38, rr = 330 * eo(q);
+    const cx = 1340 + Math.cos(ang) * rr, cy = 500 + Math.sin(ang) * rr + 140 * q * q;
+    X.save(); X.globalAlpha = 1 - q * q; if (i % 2) sparkle(cx, cy, 24, K * .1 + i, MUST); else cel(ell(cx, cy, 20, 20), MUST, 3); X.restore();
+  }
+  stepHeader(t, 2, 'Doar', 12.25, TURQ);
+  tag(t, 14.3, 17.55, 1340, 330, '100% doado à caridade', CORAL);
+}
+
+// ---------- scene 3: servir ----------
+const SC3 = 17.05;
+function person(x, y, col, t, got) {
+  cel(poly([[x - 56, y + 230], [x - 30, y + 60], [x + 30, y + 60], [x + 56, y + 230]]), col, 4);
+  cel(ell(x, y, 40, 46), SKIN, 4);
+  ink(c => { c.moveTo(x - 16, y + 12); c.quadraticCurveTo(x, y + 26, x + 16, y + 12); }, 4);
+  for (const sx of [-14, 14]) cel(ell(x + sx, y - 6, 4, 5), INK, 0);
+  const up = got ? 1 : 0; cel(ell(x - 46, y + 120 - up * 26, 18, 18), PAPER, 3); cel(ell(x + 46, y + 120 - up * 26, 18, 18), PAPER, 3);
+}
+function scene3(t) {
+  ground('#f4d98f', '#dcb35e', 800);
+  const gt = [19.2, 20.15, 21.1];
+  const tx = [1130, 1400, 1670];
+  const cols = [TURQ, CORAL, POWD];
+  tx.forEach((x, i) => person(x, 560 + (i % 2) * 14, cols[i], t, t > gt[i] + .3));
+  // figure with the basket
+  const give = gt.map(g => seg(t, g - .45, g)).reduce((m, v, i) => (t >= gt[i] - .45 && t < gt[i] + .5) ? i : m, -1);
+  let hr = [760, 640];
+  if (give >= 0) { const g = gt[give], a = seg(t, g - .45, g - .2), b = seg(t, g - .2, g), c = seg(t, g, g + .5); hr = t < g - .2 ? [lerp(760, 690, ss(a)), lerp(640, 690, ss(a))] : t < g ? [lerp(690, 900, eo(b)), lerp(690, 560, eo(b))] : [lerp(900, 760, ss(c)), lerp(560, 640, ss(c))]; }
+  presenter(430, 470, 1.0, { l: [650, 740, 1.2, .3], r: [hr[0], hr[1], 0, .8] }, .8);
+  // basket (front, plum-free colour: olive)
+  cel(c => { c.moveTo(560, 700); c.lineTo(820, 700); c.lineTo(780, 840); c.lineTo(600, 840); c.closePath(); }, OLIVE, 5);
+  ink(c => { for (let i = 0; i < 4; i++) { c.moveTo(580 + i * 8, 722 + i * 30); c.lineTo(800 - i * 8, 722 + i * 30); } }, 2.5);
+  for (let i = 0; i < 3; i++) cel(ell(620 + i * 70, 690, 38, 26), '#d9a45a', 4);
+  // bread flights
+  gt.forEach((g, i) => {
+    const q = seg(t, g, g + .38); if (q <= 0) return;
+    const sx = 900, sy = 560, ex = tx[i] - 46, ey = 680;
+    const x = lerp(sx, ex, eo(q)), y = lerp(sy, ey, q) - Math.sin(q * Math.PI) * 120;
+    cel(ell(x, y, 36, 24), '#d9a45a', 4);
+  });
+  for (let i = 0; i < 3; i++) if (t > gt[i] + .4) sparkle(tx[i], 480 - (i % 2) * -14, 18, K * .08 + i, CORAL);
+  stepHeader(t, 3, 'Servir', 17.25, OLIVE);
+}
+
+// ---------- scene 4: close ----------
+function scene4(t) {
+  const lt = t - 21.9, still = t > 26.6;
+  ground('#b8d4e2', '#8db7cf', 880);
+  rays(960, 400, 32, 1600, still ? 0.6 : lt * .05, PAPER, .5);
+  const bob = still ? 0 : Math.sin(K * .3) * 3;
+  presenter(960, 520 + bob, 1.05, { l: [900, 840, 1.5, .2], r: [1020, 840, 1.6, .2] }, 0);
+  const p = back(seg(t, 22.9, 23.2));
+  X.save(); X.translate(960, 150); X.scale(p, p); text2('Chico Xavier', 0, 0, 108, 'Oleo', INK, CORAL); X.restore();
+  X.save(); X.globalAlpha = ss(seg(t, 23.4, 23.8)); text2('1910 — 2002', 960, 225, 52, 'Jost', INK, null); X.restore();
+  const q = back(seg(t, 25.66, 25.95), 3);
+  if (q > 0) { X.save(); X.translate(960, 905); X.scale(q, q); const w = textW('AMOR E CARIDADE', 110, 'Alfa') + 90; cel(rect(-w / 2, -105, w, 150, 24), PAPER, 5); text2('AMOR E CARIDADE', 0, 12, 110, 'Alfa', INK, CORAL); X.restore(); }
+  if (t > 25.66 && !still) for (let i = 0; i < 6; i++) sparkle(960 + (i - 2.5) * 330, 780 + (i % 2) * -30, 20, K * .1 + i, MUST);
+  if (still) for (let i = 0; i < 6; i++) sparkle(960 + (i - 2.5) * 330, 780 + (i % 2) * -30, 20, 0.4 + i, MUST);
+}
+
+const SCENES = [scene0, scene1, scene2, scene3, scene4];
+
+// ---------- compose: camera, iris through the medallion, colour-block wipe ----------
+function cam(id, t) {
+  const s = SC[id], p = seg(t, s.t0, s.t1), z = 1 + .04 * p;
+  X.save(); X.translate(W / 2, H / 2); X.scale(z, z); X.translate(-W / 2, -H / 2);
+}
+function drawScene(id, t) { cam(id, t); SCENES[id](t); X.restore(); }
+
+function frame(t) {
+  setClock(t, t > 26.6);
+  SEED = 0;
+  X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, W, H);
+  // which scene is "under", which iris is open
+  let base = 0;
+  if (t >= SC[4].t0) base = 4; else if (t >= SC[3].t0 + 0) base = 3; else if (t >= SC[2].t0) base = 2; else if (t >= SC[1].t0) base = 1;
+  // during iris the previous scene is the base until the iris is complete
+  let over = -1, r = 0, stamp = -1;
+  for (const k of [1, 2, 3]) {
+    const s0 = STAMP[k], i0 = s0 + IRIS_DELAY;
+    if (t >= s0 && t < i0 + IRIS) { base = k - 1; if (t >= i0) { over = k; r = eo((t - i0) / IRIS) * 1500; } stamp = k; }
+  }
+  // wipe: scenes 3 -> 4
+  const wp = (t - WIPE.t) / WIPE.d;
+  let wipe = wp > 0 && wp < 1;
+  if (t >= SC[4].t0 && !wipe) base = 4; else if (wipe) base = wp < .5 ? 3 : 4;
+  if (!(t >= STAMP[1] && t < STAMP[3] + IRIS_DELAY + IRIS) && !wipe && t < SC[4].t0) { /* keep computed base */ }
+  // an iris that has fully opened: the new scene is the base
+  for (const k of [1, 2, 3]) if (t >= STAMP[k] + IRIS_DELAY + IRIS && t < (k < 3 ? STAMP[k + 1] : WIPE.t)) base = k;
+  drawScene(base, t);
+  if (stamp > 0) {
+    const s0 = STAMP[stamp];
+    if (over < 0) medallion(960, 540, stamp, back(seg(t, s0, s0 + .25), 2.8));
+    else {
+      X.save(); X.beginPath(); X.arc(960, 540, Math.max(1, r), 0, 7); X.clip();
+      drawScene(over, t);
+      X.restore();
+      if (r < 1450) { X.save(); X.lineWidth = 16; X.strokeStyle = INK; X.beginPath(); X.arc(960, 540, r, 0, 7); X.stroke(); X.lineWidth = 8; X.strokeStyle = MUST; X.beginPath(); X.arc(960 + OX, 540 + OY, r - 12, 0, 7); X.stroke(); X.restore(); }
+    }
+  }
+  if (wipe) {
+    const cols = [CORAL, MUST, TURQ, PLUM];
+    for (let i = 0; i < 4; i++) {
+      const q = clamp(wp * 2 - i * .12, 0, 2);
+      const top = H * (1 - Math.min(q, 1)), bot = q > 1 ? H * (2 - q) : H;
+      X.fillStyle = cols[i]; X.fillRect(i * W / 4 - 1, top, W / 4 + 2, Math.max(0, bot - top));
+    }
+  }
+  caption(t);
+  grainPaper();
+  // warm vignette
+  const g = X.createRadialGradient(W / 2, H / 2, H * .45, W / 2, H / 2, H * .95); g.addColorStop(0, 'rgba(60,30,10,0)'); g.addColorStop(1, 'rgba(60,30,10,.22)');
+  X.fillStyle = g; X.fillRect(0, 0, W, H);
+}
+
+window.render = t => frame(Math.min(Math.max(t, 0), DUR));
+window.TEXTS = t => {
+  const out = [];
+  const add = (id, text, x0, y0, x1, y1, o = {}) => out.push({ id, text, x0, y0, x1, y1, ...o });
+  if (t < 5.85) { add('kicker', 'três lições de uma vida', 150, 250, 800, 350); add('name', 'CHICO XAVIER', 150, 380, 1100, 770); if (t > 2.2) add('sub', 'Pedro Leopoldo, MG · 1910', 150, 800, 800, 860); }
+  const hdr = [[5.95, 12.55, 'LIÇÃO 1 DE 3 Escrever'], [12.4, 17.55, 'LIÇÃO 2 DE 3 Doar'], [17.6, 22.4, 'LIÇÃO 3 DE 3 Servir']];
+  hdr.forEach(([a, b, s], i) => { if (t >= a && t <= b) add('hdr' + i, s, 70, 40, 620, 190, { pass: true }); });
+  const tags = [[6.9 + .3, 11.9, '1º livro · 1932', 1100, 290, 1700, 370], [8.4 + .3, 12.4, '+ de 400 livros', 1100, 400, 1700, 480], [14.3 + .3, 17.55, '100% doado à caridade', 1000, 290, 1700, 370]];
+  tags.forEach(([a, b, s, x0, y0, x1, y1], i) => { if (t >= a && t <= b) add('tag' + i, s, x0, y0, x1, y1); });
+  if (t >= 22.9 && t <= 30) add('k4', 'Chico Xavier', 600, 40, 1320, 180);
+  if (t >= 23.8 && t <= 30) add('d4', '1910 — 2002', 700, 180, 1220, 240);
+  if (t >= 26.0 && t <= 30) add('amor', 'AMOR E CARIDADE', 380, 800, 1540, 960);
+  return out;
+};
+Promise.all([document.fonts.load('40px Alfa'), document.fonts.load('40px Oleo'), document.fonts.load('500 40px Jost'), document.fonts.load('600 40px Jost')]).then(() => { frame(0); window.READY = true; });
+</script></body></html>
