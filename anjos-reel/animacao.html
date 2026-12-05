@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#0b0907;overflow:hidden}
+svg{display:block;width:1080px;height:1920px}
+text{font-family:'Liberation Serif','FreeSerif','Times New Roman',serif}
+</style></head><body>
+<svg id="s" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <radialGradient id="bg" cx="50%" cy="48%" r="75%"><stop offset="0" stop-color="#2a1d10"/><stop offset=".55" stop-color="#150f09"/><stop offset="1" stop-color="#070605"/></radialGradient>
+ <radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".95"/><stop offset=".4" stop-color="#f0a940" stop-opacity=".35"/><stop offset="1" stop-color="#f0a940" stop-opacity="0"/></radialGradient>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2540"/><stop offset=".7" stop-color="#6b4a3a"/><stop offset="1" stop-color="#c58a4c"/></linearGradient>
+ <radialGradient id="mg" cx="50%" cy="50%" r="55%"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="fm" maskUnits="userSpaceOnUse" x="0" y="700" width="1080" height="620"><rect x="0" y="700" width="1080" height="620" fill="url(#mg)"/></mask>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="22"/></filter>
+ <g id="man"><circle cx="0" cy="-150" r="15"/><path d="M-11,-133 Q-30,-100 -36,0 L36,0 Q30,-100 11,-133 Z"/></g>
+ <g id="putto"><circle cx="0" cy="-92" r="30"/><ellipse cx="0" cy="-30" rx="34" ry="38"/><circle cx="-36" cy="-38" r="11"/><circle cx="36" cy="-38" r="11"/><path d="M-26,-48 Q-95,-120 -66,-52 Q-50,-36 -26,-30Z"/><path d="M26,-48 Q95,-120 66,-52 Q50,-36 26,-30Z"/><ellipse cx="-16" cy="12" rx="12" ry="9"/><ellipse cx="16" cy="12" rx="12" ry="9"/></g>
+</defs>
+<rect width="1080" height="1920" fill="url(#bg)"/>
+<g id="dust"></g>
+<g id="stage"></g>
+<g id="txt"></g>
+<rect x="0" y="1858" width="1080" height="3" fill="#ffffff" opacity=".08"/>
+<rect id="prog" x="0" y="1858" width="0" height="3" fill="#e8b862"/>
+</svg>
+<script>
+const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const ramp=(t,a,b)=>ease(clamp((t-a)/(b-a)));
+const win=(t,a,b,f=.6)=>Math.min(ramp(t,a,a+f),1-ramp(t,b-f,b));
+const D=48;
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(parent||$('stage')).appendChild(e);return e}
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+// dust particles
+const dust=[];for(let i=0;i<70;i++){dust.push({x:rnd()*1080,y:rnd()*1920,s:.8+rnd()*2.4,v:8+rnd()*22,p:rnd()*6.28,e:el('circle',{r:1,fill:'#f2c675'},$('dust'))})}
+// ---- scenes
+const S={};
+// scene1: adult angel + putto crossed out
+S.a=el('g',{});
+el('circle',{cx:540,cy:1080,r:330,fill:'url(#halo)'},S.a);
+const adult=el('g',{fill:'#fff1cf',filter:'url(#glow)',transform:'translate(540,1160) scale(3.1)'},S.a);
+el('use',{href:'#man'},adult);
+el('ellipse',{cx:0,cy:-178,rx:22,ry:6,fill:'none',stroke:'#ffd98a','stroke-width':2.4},adult);
+const putto=el('g',{fill:'#e9b86a',filter:'url(#glow)',transform:'translate(220,1380) scale(1.7)'},S.a);
+el('use',{href:'#putto'},putto);
+const xmark=el('g',{stroke:'#d9533d','stroke-width':14,'stroke-linecap':'round'},S.a);
+el('line',{x1:130,y1:1200,x2:310,y2:1410},xmark);el('line',{x1:310,y1:1200,x2:130,y2:1410},xmark);
+// scene2: dusk, tree, tent, three men
+S.b=el('g',{mask:'url(#fm)'});
+el('rect',{x:0,y:700,width:1080,height:620,fill:'url(#sky)'},S.b);
+el('circle',{cx:860,cy:1010,r:60,fill:'#ffd9a0',opacity:.85},S.b);
+el('path',{d:'M0,1230 Q300,1190 540,1215 T1080,1200 L1080,1320 L0,1320Z',fill:'#2b1d14'},S.b);
+el('path',{d:'M140,1200 Q80,1070 230,1010 Q250,930 420,940 Q580,950 560,1050 Q650,1090 560,1200Z',fill:'#16221b'},S.b);
+el('rect',{x:340,y:1100,width:18,height:110,fill:'#1a120c'},S.b);
+el('path',{d:'M700,1215 L810,1085 L930,1215Z',fill:'#8b6a4a'},S.b);
+el('path',{d:'M790,1215 L810,1135 L832,1215Z',fill:'#1a110a'},S.b);
+S.b3=[0,1,2].map(i=>{const g=el('g',{fill:'#fff0cc',filter:'url(#glow)'},S.b);el('use',{href:'#man'},g);return g});
+S.abr=el('g',{fill:'#120c08'},S.b);el('ellipse',{cx:0,cy:-8,rx:30,ry:34},S.abr);el('circle',{cx:20,cy:-56,r:13},S.abr);
+// scene3: radiant being + trembling human
+S.c=el('g',{});
+S.cr=el('g',{},S.c);
+for(let i=0;i<14;i++){const a=i/14*Math.PI*2;el('path',{d:'M540,1000 L'+(540+Math.cos(a-.05)*520)+','+(1000+Math.sin(a-.05)*700)+' L'+(540+Math.cos(a+.05)*520)+','+(1000+Math.sin(a+.05)*520)+'Z',fill:'#f3c26a',opacity:.10},S.cr)}
+el('circle',{cx:540,cy:1000,r:360,fill:'url(#halo)'},S.c);
+const big=el('g',{fill:'#fffaf0',filter:'url(#glow)',transform:'translate(540,1230) scale(3.6)'},S.c);el('use',{href:'#man'},big);
+S.hum=el('g',{fill:'#0d0a07'},S.c);el('ellipse',{cx:0,cy:-14,rx:42,ry:30},S.hum);el('circle',{cx:30,cy:-50,r:17},S.hum);
+S.hum.setAttribute('stroke','#c79a52');S.hum.setAttribute('stroke-width','2');
+// scene4: putto medallion + timeline
+S.d=el('g',{});
+el('circle',{cx:540,cy:950,r:250,fill:'url(#halo)'},S.d);
+el('circle',{cx:540,cy:950,r:190,fill:'#1a120b',stroke:'#c99a50','stroke-width':4},S.d);
+el('circle',{cx:540,cy:950,r:172,fill:'none',stroke:'#c99a50','stroke-width':1.5,'stroke-dasharray':'4 8'},S.d);
+const pg=el('g',{fill:'#f0c47a',filter:'url(#glow)',transform:'translate(540,1040) scale(2.0)'},S.d);el('use',{href:'#putto'},pg);
+S.tl=el('g',{},S.d);
+el('line',{x1:150,y1:1330,x2:930,y2:1330,stroke:'#c99a50','stroke-width':2,opacity:.6},S.tl);
+[['Roma','Cupido',190],['Séc. XV','Renascimento',540],['Hoje','Cartão de Natal',890]].forEach(([a,b,x])=>{
+ el('circle',{cx:x,cy:1330,r:11,fill:'#f2c675',filter:'url(#glow)'},S.tl);
+ const t1=el('text',{x:x,y:1390,'text-anchor':'middle','font-size':38,fill:'#f2c675','font-weight':'bold'},S.tl);t1.textContent=a;
+ const t2=el('text',{x:x,y:1435,'text-anchor':'middle','font-size':32,fill:'#d9ccb4','font-style':'italic'},S.tl);t2.textContent=b;});
+// scene5: four faces
+S.e=el('g',{});
+S.faces=[['Homem',-1],['Leão',-1],['Águia',-1],['Querubim',-1]].map(([n],i)=>{
+ const x=185+i*237, g=el('g',{transform:`translate(${x},1000)`},S.e);
+ el('circle',{r:140,fill:'url(#halo)',opacity:.55},g);
+ el('circle',{r:88,fill:'#1b130b',stroke:'#e1b160','stroke-width':3},g);
+ const ic=el('g',{fill:'#ffe2a0',stroke:'#ffe2a0',filter:'url(#glow)'},g);
+ if(i==0){el('circle',{cx:0,cy:-14,r:26,'stroke-width':0},ic);el('path',{d:'M-42,50 Q0,-8 42,50Z','stroke-width':0},ic)}
+ if(i==1){el('path',{d:'M-46,14 Q-50,-48 0,-52 Q50,-48 46,14 Q30,52 0,52 Q-30,52 -46,14Z','stroke-width':0,'fill-opacity':.9},ic);el('circle',{cx:-17,cy:-6,r:5,fill:'#1b130b','stroke-width':0},ic);el('circle',{cx:17,cy:-6,r:5,fill:'#1b130b','stroke-width':0},ic)}
+ if(i==2){el('path',{d:'M-52,-6 Q-10,-50 28,-40 Q58,-26 50,6 L32,0 L24,26 L8,6 Q-20,18 -52,-6Z','stroke-width':0},ic)}
+ if(i==3){el('path',{d:'M0,-52 L12,-12 L52,0 L12,12 L0,52 L-12,12 L-52,0 L-12,-12Z','stroke-width':0},ic)}
+ const t=el('text',{y:170,'text-anchor':'middle','font-size':34,fill:'#e8d9bb','font-style':'italic'},g);t.textContent=n;
+ return g});
+S.eglow=el('circle',{cx:540,cy:1000,r:480,fill:'url(#halo)',opacity:.25},S.e);
+// final: lone man with halo
+S.f=el('g',{});
+el('circle',{cx:540,cy:1000,r:400,fill:'url(#halo)'},S.f);
+const fm=el('g',{fill:'#fff1cf',filter:'url(#glow)',transform:'translate(540,1230) scale(3.4)'},S.f);el('use',{href:'#man'},fm);
+el('ellipse',{cx:0,cy:-178,rx:22,ry:6,fill:'none',stroke:'#ffd98a','stroke-width':2.4},fm);
+// ---- text engine
+const GOLD='#f2c675',IVO='#f4ecdc';
+const items=[
+ {a:.3,b:6.7,y:430,s:104,seg:[['Anjo é ',IVO],['bebê?',GOLD]]},
+ {a:1.8,b:6.7,y:540,s:42,i:1,seg:[['Em 66 livros, nenhum versículo',IVO]]},
+ {a:2.2,b:6.7,y:596,s:42,i:1,seg:[['descreve um anjo bebê.',IVO]]},
+ {a:7.2,b:16.8,y:420,s:80,seg:[['1. ',GOLD],['Anjos aparecem',IVO]]},
+ {a:7.5,b:16.8,y:515,s:80,seg:[['como ',IVO],['homens.',GOLD]]},
+ {a:9.6,b:13.2,y:1500,s:40,i:1,seg:[['“Três homens estavam em pé diante dele.”',IVO]]},
+ {a:9.8,b:13.2,y:1560,s:30,ls:6,seg:[['GÊNESIS 18:2',GOLD]]},
+ {a:13.4,b:16.8,y:1500,s:40,i:1,seg:[['“Um jovem vestido de branco.”',IVO]]},
+ {a:13.6,b:16.8,y:1560,s:30,ls:6,seg:[['MARCOS 16:5',GOLD]]},
+ {a:17.3,b:26.8,y:420,s:80,seg:[['2. ',GOLD],['A primeira palavra:',IVO]]},
+ {a:17.6,b:26.8,y:520,s:96,seg:[['“Não temas.”',GOLD]]},
+ {a:20.5,b:23.4,y:1500,s:40,i:1,seg:[['“Não temas, Maria.”',IVO]]},
+ {a:20.7,b:23.4,y:1560,s:30,ls:6,seg:[['LUCAS 1:30',GOLD]]},
+ {a:23.6,b:26.8,y:1500,s:40,i:1,seg:[['Ninguém treme diante de um bebê.',IVO]]},
+ {a:27.3,b:35.8,y:420,s:80,seg:[['3. ',GOLD],['O “anjinho”',IVO]]},
+ {a:27.6,b:35.8,y:515,s:80,seg:[['nasceu na ',IVO],['arte.',GOLD]]},
+ {a:30.4,b:35.8,y:1560,s:34,i:1,seg:[['Vem do Cupido romano, não da Bíblia.',IVO]]},
+ {a:36.3,b:43.2,y:420,s:80,seg:[['O querubim de verdade',IVO]]},
+ {a:36.8,b:43.2,y:515,s:54,i:1,seg:[['tem ',IVO],['quatro rostos.',GOLD]]},
+ {a:39.2,b:43.2,y:1500,s:40,i:1,seg:[['Homem, leão, águia e querubim.',IVO]]},
+ {a:39.4,b:43.2,y:1560,s:30,ls:6,seg:[['EZEQUIEL 10:14',GOLD]]},
+ {a:43.7,b:48.1,y:430,s:84,seg:[['Anjo é ',IVO],['mensageiro,',GOLD]]},
+ {a:44.0,b:48.1,y:530,s:84,seg:[['não enfeite.',IVO]]},
+ {a:45.4,b:48.1,y:1500,s:40,i:1,seg:[['“Espíritos ministradores.”',IVO]]},
+ {a:45.6,b:48.1,y:1560,s:30,ls:6,seg:[['HEBREUS 1:14',GOLD]]},
+ {a:46.4,b:48.1,y:1700,s:36,seg:[['Salva e manda pra alguém ✦',GOLD]]},
+];
+items.forEach(it=>{const t=el('text',{x:540,y:it.y,'text-anchor':'middle','font-size':it.s,'font-style':it.i?'italic':'normal','font-weight':it.i||it.ls?'normal':'bold','letter-spacing':it.ls||0},$('txt'));
+ it.seg.forEach(([s,c])=>{const sp=document.createElementNS(NS,'tspan');sp.setAttribute('fill',c);sp.textContent=s;t.appendChild(sp)});it.e=t});
+// ---- render
+function render(t){
+ $('prog').setAttribute('width',1080*t/D);
+ dust.forEach(p=>{const y=(p.y-p.v*t+1920*10)%1920,x=p.x+Math.sin(t*.6+p.p)*18;p.e.setAttribute('cx',x);p.e.setAttribute('cy',y);p.e.setAttribute('r',p.s);p.e.setAttribute('opacity',(.12+.28*(.5+.5*Math.sin(t*1.4+p.p))).toFixed(3))});
+ const vis=(g,a,b)=>g.setAttribute('opacity',win(t,a,b,.7).toFixed(3));
+ vis(S.a,0,7);vis(S.b,7,17);vis(S.c,17,27);vis(S.d,27,36);vis(S.e,36,43.6);vis(S.f,43.4,48.4);
+ // scene a
+ const br=1+.02*Math.sin(t*2);
+ adult.setAttribute('transform',`translate(540,${1330+Math.sin(t*1.6)*8}) scale(${3.1*br})`);
+ putto.setAttribute('opacity',(1-ramp(t,5.4,6.3)*.0).toFixed(2));
+ xmark.setAttribute('opacity',ramp(t,3.6,4.1).toFixed(2));
+ xmark.setAttribute('stroke-dasharray','400');xmark.setAttribute('stroke-dashoffset',(400*(1-ramp(t,3.6,4.2))).toFixed(1));
+ putto.setAttribute('opacity',(.95-.55*ramp(t,3.8,4.6)).toFixed(2));
+ // scene b: men walk in from the right, Abraham bows
+ S.b3.forEach((g,i)=>{const p=ramp(t,8.2+i*.35,12.0+i*.25),x=1000-(1000-(640-i*70))*p-(i*0);const y=1215+i*6;g.setAttribute('transform',`translate(${x},${y}) scale(${.75+i*.05})`);g.setAttribute('opacity',ramp(t,8+i*.35,9+i*.35).toFixed(2))});
+ S.abr.setAttribute('transform',`translate(370,${1222}) scale(.9) rotate(${-ramp(t,10.4,12)*8})`);
+ // scene c
+ S.cr.setAttribute('transform',`rotate(${t*3} 540 1000)`);
+ S.hum.setAttribute('transform',`translate(${540+Math.sin(t*38)*(2.2*ramp(t,18,19.5)) },1310) scale(.9)`);
+ // scene d
+ S.tl.setAttribute('opacity',ramp(t,31,32.2).toFixed(2));
+ // scene e
+ S.faces.forEach((g,i)=>{const p=ramp(t,37.2+i*.55,38.2+i*.55);g.setAttribute('opacity',p.toFixed(2));g.setAttribute('transform',`translate(${185+i*237},${1000+(1-p)*40+Math.sin(t*1.5+i)*6})`)});
+ items.forEach(it=>{const f=win(t,it.a,it.b,.6),k=ramp(t,it.a,it.a+.7);it.e.setAttribute('opacity',f.toFixed(3));it.e.setAttribute('transform',`translate(0,${((1-k)*22).toFixed(1)})`)});
+}
+window.render=render;render(0);
+</script></body></html>
