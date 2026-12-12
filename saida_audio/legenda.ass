@@ -1,0 +1,270 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 720
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Cap,DejaVu Sans,46,&H00FFFFFF,&H00FFFFFF,&H00101010,&H80000000,1,0,0,0,100,100,0,0,1,4,1,2,40,40,95,1
+Style: Hook,DejaVu Sans,44,&H00FFFFFF,&H00FFFFFF,&H00101010,&H80000000,1,0,0,0,100,100,0,0,1,5,2,5,60,60,0,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.09,0:00:00.67,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}Ser{\c&HFFFFFF&\fscx100\fscy100} ateu não significa
+Dialogue: 0,0:00:00.67,0:00:01.25,Cap,,0,0,0,,{\fad(40,40)}Ser {\c&H4AD5FF&\fscx112\fscy112}ateu{\c&HFFFFFF&\fscx100\fscy100} não significa
+Dialogue: 0,0:00:01.25,0:00:01.36,Cap,,0,0,0,,{\fad(40,40)}Ser ateu {\c&H4AD5FF&\fscx112\fscy112}não{\c&HFFFFFF&\fscx100\fscy100} significa
+Dialogue: 0,0:00:01.36,0:00:02.00,Cap,,0,0,0,,{\fad(40,40)}Ser ateu não {\c&H4AD5FF&\fscx112\fscy112}significa{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:01.80,0:00:02.11,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}ser{\c&HFFFFFF&\fscx100\fscy100} uma pessoa ruim,
+Dialogue: 0,0:00:02.11,0:00:02.24,Cap,,0,0,0,,{\fad(40,40)}ser {\c&H4AD5FF&\fscx112\fscy112}uma{\c&HFFFFFF&\fscx100\fscy100} pessoa ruim,
+Dialogue: 0,0:00:02.24,0:00:02.62,Cap,,0,0,0,,{\fad(40,40)}ser uma {\c&H4AD5FF&\fscx112\fscy112}pessoa{\c&HFFFFFF&\fscx100\fscy100} ruim,
+Dialogue: 0,0:00:02.62,0:00:03.16,Cap,,0,0,0,,{\fad(40,40)}ser uma pessoa {\c&H4AD5FF&\fscx112\fscy112}ruim,{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:03.04,0:00:03.53,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}significa{\c&HFFFFFF&\fscx100\fscy100} só uma coisa,
+Dialogue: 0,0:00:03.53,0:00:03.89,Cap,,0,0,0,,{\fad(40,40)}significa {\c&H4AD5FF&\fscx112\fscy112}só{\c&HFFFFFF&\fscx100\fscy100} uma coisa,
+Dialogue: 0,0:00:03.89,0:00:04.04,Cap,,0,0,0,,{\fad(40,40)}significa só {\c&H4AD5FF&\fscx112\fscy112}uma{\c&HFFFFFF&\fscx100\fscy100} coisa,
+Dialogue: 0,0:00:04.04,0:00:04.60,Cap,,0,0,0,,{\fad(40,40)}significa só uma {\c&H4AD5FF&\fscx112\fscy112}coisa,{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:04.69,0:00:04.95,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}essa{\c&HFFFFFF&\fscx100\fscy100} pessoa não acredita
+Dialogue: 0,0:00:04.95,0:00:05.31,Cap,,0,0,0,,{\fad(40,40)}essa {\c&H4AD5FF&\fscx112\fscy112}pessoa{\c&HFFFFFF&\fscx100\fscy100} não acredita
+Dialogue: 0,0:00:05.31,0:00:05.60,Cap,,0,0,0,,{\fad(40,40)}essa pessoa {\c&H4AD5FF&\fscx112\fscy112}não{\c&HFFFFFF&\fscx100\fscy100} acredita
+Dialogue: 0,0:00:05.60,0:00:06.35,Cap,,0,0,0,,{\fad(40,40)}essa pessoa não {\c&H4AD5FF&\fscx112\fscy112}acredita{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:06.15,0:00:06.25,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}em{\c&HFFFFFF&\fscx100\fscy100} Deus,
+Dialogue: 0,0:00:06.25,0:00:06.69,Cap,,0,0,0,,{\fad(40,40)}em {\c&H4AD5FF&\fscx112\fscy112}Deus,{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:06.85,0:00:07.05,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}e{\c&HFFFFFF&\fscx100\fscy100} sabe que é
+Dialogue: 0,0:00:07.05,0:00:07.24,Cap,,0,0,0,,{\fad(40,40)}e {\c&H4AD5FF&\fscx112\fscy112}sabe{\c&HFFFFFF&\fscx100\fscy100} que é
+Dialogue: 0,0:00:07.24,0:00:07.40,Cap,,0,0,0,,{\fad(40,40)}e sabe {\c&H4AD5FF&\fscx112\fscy112}que{\c&HFFFFFF&\fscx100\fscy100} é
+Dialogue: 0,0:00:07.40,0:00:07.67,Cap,,0,0,0,,{\fad(40,40)}e sabe que {\c&H4AD5FF&\fscx112\fscy112}é{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:07.47,0:00:07.64,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}mais{\c&HFFFFFF&\fscx100\fscy100} estranho?
+Dialogue: 0,0:00:07.64,0:00:08.33,Cap,,0,0,0,,{\fad(40,40)}mais {\c&H4AD5FF&\fscx112\fscy112}estranho?{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:08.34,0:00:08.52,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}Tem{\c&HFFFFFF&\fscx100\fscy100} muita gente que
+Dialogue: 0,0:00:08.52,0:00:08.66,Cap,,0,0,0,,{\fad(40,40)}Tem {\c&H4AD5FF&\fscx112\fscy112}muita{\c&HFFFFFF&\fscx100\fscy100} gente que
+Dialogue: 0,0:00:08.66,0:00:08.97,Cap,,0,0,0,,{\fad(40,40)}Tem muita {\c&H4AD5FF&\fscx112\fscy112}gente{\c&HFFFFFF&\fscx100\fscy100} que
+Dialogue: 0,0:00:08.97,0:00:09.34,Cap,,0,0,0,,{\fad(40,40)}Tem muita gente {\c&H4AD5FF&\fscx112\fscy112}que{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:09.14,0:00:09.55,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}acredita{\c&HFFFFFF&\fscx100\fscy100} em Deus,
+Dialogue: 0,0:00:09.55,0:00:09.74,Cap,,0,0,0,,{\fad(40,40)}acredita {\c&H4AD5FF&\fscx112\fscy112}em{\c&HFFFFFF&\fscx100\fscy100} Deus,
+Dialogue: 0,0:00:09.74,0:00:10.23,Cap,,0,0,0,,{\fad(40,40)}acredita em {\c&H4AD5FF&\fscx112\fscy112}Deus,{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:10.34,0:00:10.52,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}vai{\c&HFFFFFF&\fscx100\fscy100} para a igreja,
+Dialogue: 0,0:00:10.52,0:00:10.68,Cap,,0,0,0,,{\fad(40,40)}vai {\c&H4AD5FF&\fscx112\fscy112}para{\c&HFFFFFF&\fscx100\fscy100} a igreja,
+Dialogue: 0,0:00:10.68,0:00:10.74,Cap,,0,0,0,,{\fad(40,40)}vai para {\c&H4AD5FF&\fscx112\fscy112}a{\c&HFFFFFF&\fscx100\fscy100} igreja,
+Dialogue: 0,0:00:10.74,0:00:11.26,Cap,,0,0,0,,{\fad(40,40)}vai para a {\c&H4AD5FF&\fscx112\fscy112}igreja,{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:11.12,0:00:11.23,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}todo{\c&HFFFFFF&\fscx100\fscy100} domingo e faz
+Dialogue: 0,0:00:11.23,0:00:11.81,Cap,,0,0,0,,{\fad(40,40)}todo {\c&H4AD5FF&\fscx112\fscy112}domingo{\c&HFFFFFF&\fscx100\fscy100} e faz
+Dialogue: 0,0:00:11.81,0:00:12.28,Cap,,0,0,0,,{\fad(40,40)}todo domingo {\c&H4AD5FF&\fscx112\fscy112}e{\c&HFFFFFF&\fscx100\fscy100} faz
+Dialogue: 0,0:00:12.28,0:00:12.65,Cap,,0,0,0,,{\fad(40,40)}todo domingo e {\c&H4AD5FF&\fscx112\fscy112}faz{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:12.45,0:00:12.85,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}coisas{\c&HFFFFFF&\fscx100\fscy100} que um ateu
+Dialogue: 0,0:00:12.85,0:00:13.15,Cap,,0,0,0,,{\fad(40,40)}coisas {\c&H4AD5FF&\fscx112\fscy112}que{\c&HFFFFFF&\fscx100\fscy100} um ateu
+Dialogue: 0,0:00:13.15,0:00:13.50,Cap,,0,0,0,,{\fad(40,40)}coisas que {\c&H4AD5FF&\fscx112\fscy112}um{\c&HFFFFFF&\fscx100\fscy100} ateu
+Dialogue: 0,0:00:13.50,0:00:14.14,Cap,,0,0,0,,{\fad(40,40)}coisas que um {\c&H4AD5FF&\fscx112\fscy112}ateu{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:13.94,0:00:14.12,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}jamais{\c&HFFFFFF&\fscx100\fscy100} faria Porque caráter
+Dialogue: 0,0:00:14.12,0:00:15.26,Cap,,0,0,0,,{\fad(40,40)}jamais {\c&H4AD5FF&\fscx112\fscy112}faria{\c&HFFFFFF&\fscx100\fscy100} Porque caráter
+Dialogue: 0,0:00:15.26,0:00:15.70,Cap,,0,0,0,,{\fad(40,40)}jamais faria {\c&H4AD5FF&\fscx112\fscy112}Porque{\c&HFFFFFF&\fscx100\fscy100} caráter
+Dialogue: 0,0:00:15.70,0:00:16.45,Cap,,0,0,0,,{\fad(40,40)}jamais faria Porque {\c&H4AD5FF&\fscx112\fscy112}caráter{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:16.25,0:00:16.46,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}não{\c&HFFFFFF&\fscx100\fscy100} vem de religião,
+Dialogue: 0,0:00:16.46,0:00:16.81,Cap,,0,0,0,,{\fad(40,40)}não {\c&H4AD5FF&\fscx112\fscy112}vem{\c&HFFFFFF&\fscx100\fscy100} de religião,
+Dialogue: 0,0:00:16.81,0:00:16.99,Cap,,0,0,0,,{\fad(40,40)}não vem {\c&H4AD5FF&\fscx112\fscy112}de{\c&HFFFFFF&\fscx100\fscy100} religião,
+Dialogue: 0,0:00:16.99,0:00:17.65,Cap,,0,0,0,,{\fad(40,40)}não vem de {\c&H4AD5FF&\fscx112\fscy112}religião,{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:17.63,0:00:18.08,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}caráter{\c&HFFFFFF&\fscx100\fscy100} vem de escolha,
+Dialogue: 0,0:00:18.08,0:00:18.25,Cap,,0,0,0,,{\fad(40,40)}caráter {\c&H4AD5FF&\fscx112\fscy112}vem{\c&HFFFFFF&\fscx100\fscy100} de escolha,
+Dialogue: 0,0:00:18.25,0:00:18.37,Cap,,0,0,0,,{\fad(40,40)}caráter vem {\c&H4AD5FF&\fscx112\fscy112}de{\c&HFFFFFF&\fscx100\fscy100} escolha,
+Dialogue: 0,0:00:18.37,0:00:19.14,Cap,,0,0,0,,{\fad(40,40)}caráter vem de {\c&H4AD5FF&\fscx112\fscy112}escolha,{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:19.14,0:00:19.50,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}tem{\c&HFFFFFF&\fscx100\fscy100} ateu que ajuda
+Dialogue: 0,0:00:19.50,0:00:19.95,Cap,,0,0,0,,{\fad(40,40)}tem {\c&H4AD5FF&\fscx112\fscy112}ateu{\c&HFFFFFF&\fscx100\fscy100} que ajuda
+Dialogue: 0,0:00:19.95,0:00:20.32,Cap,,0,0,0,,{\fad(40,40)}tem ateu {\c&H4AD5FF&\fscx112\fscy112}que{\c&HFFFFFF&\fscx100\fscy100} ajuda
+Dialogue: 0,0:00:20.32,0:00:20.79,Cap,,0,0,0,,{\fad(40,40)}tem ateu que {\c&H4AD5FF&\fscx112\fscy112}ajuda{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:20.59,0:00:20.74,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}o{\c&HFFFFFF&\fscx100\fscy100} vizinho,
+Dialogue: 0,0:00:20.74,0:00:21.34,Cap,,0,0,0,,{\fad(40,40)}o {\c&H4AD5FF&\fscx112\fscy112}vizinho,{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:21.43,0:00:21.61,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}que{\c&HFFFFFF&\fscx100\fscy100} cuida da mãe
+Dialogue: 0,0:00:21.61,0:00:21.90,Cap,,0,0,0,,{\fad(40,40)}que {\c&H4AD5FF&\fscx112\fscy112}cuida{\c&HFFFFFF&\fscx100\fscy100} da mãe
+Dialogue: 0,0:00:21.90,0:00:22.06,Cap,,0,0,0,,{\fad(40,40)}que cuida {\c&H4AD5FF&\fscx112\fscy112}da{\c&HFFFFFF&\fscx100\fscy100} mãe
+Dialogue: 0,0:00:22.06,0:00:22.39,Cap,,0,0,0,,{\fad(40,40)}que cuida da {\c&H4AD5FF&\fscx112\fscy112}mãe{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:22.19,0:00:22.65,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}doente{\c&HFFFFFF&\fscx100\fscy100} E devolve o
+Dialogue: 0,0:00:22.65,0:00:23.14,Cap,,0,0,0,,{\fad(40,40)}doente {\c&H4AD5FF&\fscx112\fscy112}E{\c&HFFFFFF&\fscx100\fscy100} devolve o
+Dialogue: 0,0:00:23.14,0:00:23.72,Cap,,0,0,0,,{\fad(40,40)}doente E {\c&H4AD5FF&\fscx112\fscy112}devolve{\c&HFFFFFF&\fscx100\fscy100} o
+Dialogue: 0,0:00:23.72,0:00:24.26,Cap,,0,0,0,,{\fad(40,40)}doente E devolve {\c&H4AD5FF&\fscx112\fscy112}o{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:24.06,0:00:24.17,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}que{\c&HFFFFFF&\fscx100\fscy100} não é dele,
+Dialogue: 0,0:00:24.17,0:00:24.28,Cap,,0,0,0,,{\fad(40,40)}que {\c&H4AD5FF&\fscx112\fscy112}não{\c&HFFFFFF&\fscx100\fscy100} é dele,
+Dialogue: 0,0:00:24.28,0:00:24.41,Cap,,0,0,0,,{\fad(40,40)}que não {\c&H4AD5FF&\fscx112\fscy112}é{\c&HFFFFFF&\fscx100\fscy100} dele,
+Dialogue: 0,0:00:24.41,0:00:24.90,Cap,,0,0,0,,{\fad(40,40)}que não é {\c&H4AD5FF&\fscx112\fscy112}dele,{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:24.95,0:00:25.32,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}que{\c&HFFFFFF&\fscx100\fscy100} não mente para
+Dialogue: 0,0:00:25.32,0:00:25.45,Cap,,0,0,0,,{\fad(40,40)}que {\c&H4AD5FF&\fscx112\fscy112}não{\c&HFFFFFF&\fscx100\fscy100} mente para
+Dialogue: 0,0:00:25.45,0:00:25.88,Cap,,0,0,0,,{\fad(40,40)}que não {\c&H4AD5FF&\fscx112\fscy112}mente{\c&HFFFFFF&\fscx100\fscy100} para
+Dialogue: 0,0:00:25.88,0:00:26.54,Cap,,0,0,0,,{\fad(40,40)}que não mente {\c&H4AD5FF&\fscx112\fscy112}para{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:26.34,0:00:26.46,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}se{\c&HFFFFFF&\fscx100\fscy100} dar bem,
+Dialogue: 0,0:00:26.46,0:00:26.63,Cap,,0,0,0,,{\fad(40,40)}se {\c&H4AD5FF&\fscx112\fscy112}dar{\c&HFFFFFF&\fscx100\fscy100} bem,
+Dialogue: 0,0:00:26.63,0:00:27.08,Cap,,0,0,0,,{\fad(40,40)}se dar {\c&H4AD5FF&\fscx112\fscy112}bem,{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:27.24,0:00:27.51,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}e{\c&HFFFFFF&\fscx100\fscy100} tem crente que
+Dialogue: 0,0:00:27.51,0:00:27.62,Cap,,0,0,0,,{\fad(40,40)}e {\c&H4AD5FF&\fscx112\fscy112}tem{\c&HFFFFFF&\fscx100\fscy100} crente que
+Dialogue: 0,0:00:27.62,0:00:28.05,Cap,,0,0,0,,{\fad(40,40)}e tem {\c&H4AD5FF&\fscx112\fscy112}crente{\c&HFFFFFF&\fscx100\fscy100} que
+Dialogue: 0,0:00:28.05,0:00:28.45,Cap,,0,0,0,,{\fad(40,40)}e tem crente {\c&H4AD5FF&\fscx112\fscy112}que{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:28.25,0:00:28.45,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}faz{\c&HFFFFFF&\fscx100\fscy100} tudo isso também
+Dialogue: 0,0:00:28.45,0:00:28.65,Cap,,0,0,0,,{\fad(40,40)}faz {\c&H4AD5FF&\fscx112\fscy112}tudo{\c&HFFFFFF&\fscx100\fscy100} isso também
+Dialogue: 0,0:00:28.65,0:00:28.96,Cap,,0,0,0,,{\fad(40,40)}faz tudo {\c&H4AD5FF&\fscx112\fscy112}isso{\c&HFFFFFF&\fscx100\fscy100} também
+Dialogue: 0,0:00:28.96,0:00:29.51,Cap,,0,0,0,,{\fad(40,40)}faz tudo isso {\c&H4AD5FF&\fscx112\fscy112}também{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:29.31,0:00:30.07,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}O{\c&HFFFFFF&\fscx100\fscy100} que define uma
+Dialogue: 0,0:00:30.07,0:00:30.16,Cap,,0,0,0,,{\fad(40,40)}O {\c&H4AD5FF&\fscx112\fscy112}que{\c&HFFFFFF&\fscx100\fscy100} define uma
+Dialogue: 0,0:00:30.16,0:00:30.45,Cap,,0,0,0,,{\fad(40,40)}O que {\c&H4AD5FF&\fscx112\fscy112}define{\c&HFFFFFF&\fscx100\fscy100} uma
+Dialogue: 0,0:00:30.45,0:00:30.82,Cap,,0,0,0,,{\fad(40,40)}O que define {\c&H4AD5FF&\fscx112\fscy112}uma{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:30.62,0:00:31.04,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}pessoa{\c&HFFFFFF&\fscx100\fscy100} não é o
+Dialogue: 0,0:00:31.04,0:00:31.25,Cap,,0,0,0,,{\fad(40,40)}pessoa {\c&H4AD5FF&\fscx112\fscy112}não{\c&HFFFFFF&\fscx100\fscy100} é o
+Dialogue: 0,0:00:31.25,0:00:31.44,Cap,,0,0,0,,{\fad(40,40)}pessoa não {\c&H4AD5FF&\fscx112\fscy112}é{\c&HFFFFFF&\fscx100\fscy100} o
+Dialogue: 0,0:00:31.44,0:00:31.76,Cap,,0,0,0,,{\fad(40,40)}pessoa não é {\c&H4AD5FF&\fscx112\fscy112}o{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:31.56,0:00:31.73,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}que{\c&HFFFFFF&\fscx100\fscy100} ela acredita depois
+Dialogue: 0,0:00:31.73,0:00:32.02,Cap,,0,0,0,,{\fad(40,40)}que {\c&H4AD5FF&\fscx112\fscy112}ela{\c&HFFFFFF&\fscx100\fscy100} acredita depois
+Dialogue: 0,0:00:32.02,0:00:32.49,Cap,,0,0,0,,{\fad(40,40)}que ela {\c&H4AD5FF&\fscx112\fscy112}acredita{\c&HFFFFFF&\fscx100\fscy100} depois
+Dialogue: 0,0:00:32.49,0:00:32.95,Cap,,0,0,0,,{\fad(40,40)}que ela acredita {\c&H4AD5FF&\fscx112\fscy112}depois{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:32.75,0:00:32.96,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}da{\c&HFFFFFF&\fscx100\fscy100} morte,
+Dialogue: 0,0:00:32.96,0:00:33.55,Cap,,0,0,0,,{\fad(40,40)}da {\c&H4AD5FF&\fscx112\fscy112}morte,{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:33.55,0:00:33.85,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}é{\c&HFFFFFF&\fscx100\fscy100} o que ela
+Dialogue: 0,0:00:33.85,0:00:33.93,Cap,,0,0,0,,{\fad(40,40)}é {\c&H4AD5FF&\fscx112\fscy112}o{\c&HFFFFFF&\fscx100\fscy100} que ela
+Dialogue: 0,0:00:33.93,0:00:34.02,Cap,,0,0,0,,{\fad(40,40)}é o {\c&H4AD5FF&\fscx112\fscy112}que{\c&HFFFFFF&\fscx100\fscy100} ela
+Dialogue: 0,0:00:34.02,0:00:34.33,Cap,,0,0,0,,{\fad(40,40)}é o que {\c&H4AD5FF&\fscx112\fscy112}ela{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:34.13,0:00:34.42,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}faz{\c&HFFFFFF&\fscx100\fscy100} e quanto está
+Dialogue: 0,0:00:34.42,0:00:34.64,Cap,,0,0,0,,{\fad(40,40)}faz {\c&H4AD5FF&\fscx112\fscy112}e{\c&HFFFFFF&\fscx100\fscy100} quanto está
+Dialogue: 0,0:00:34.64,0:00:34.85,Cap,,0,0,0,,{\fad(40,40)}faz e {\c&H4AD5FF&\fscx112\fscy112}quanto{\c&HFFFFFF&\fscx100\fscy100} está
+Dialogue: 0,0:00:34.85,0:00:35.35,Cap,,0,0,0,,{\fad(40,40)}faz e quanto {\c&H4AD5FF&\fscx112\fscy112}está{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:35.15,0:00:35.49,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}viva{\c&HFFFFFF&\fscx100\fscy100} Pensa comigo,
+Dialogue: 0,0:00:35.49,0:00:36.18,Cap,,0,0,0,,{\fad(40,40)}viva {\c&H4AD5FF&\fscx112\fscy112}Pensa{\c&HFFFFFF&\fscx100\fscy100} comigo,
+Dialogue: 0,0:00:36.18,0:00:36.69,Cap,,0,0,0,,{\fad(40,40)}viva Pensa {\c&H4AD5FF&\fscx112\fscy112}comigo,{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:36.74,0:00:36.88,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}se{\c&HFFFFFF&\fscx100\fscy100} uma pessoa só
+Dialogue: 0,0:00:36.88,0:00:36.99,Cap,,0,0,0,,{\fad(40,40)}se {\c&H4AD5FF&\fscx112\fscy112}uma{\c&HFFFFFF&\fscx100\fscy100} pessoa só
+Dialogue: 0,0:00:36.99,0:00:37.41,Cap,,0,0,0,,{\fad(40,40)}se uma {\c&H4AD5FF&\fscx112\fscy112}pessoa{\c&HFFFFFF&\fscx100\fscy100} só
+Dialogue: 0,0:00:37.41,0:00:37.83,Cap,,0,0,0,,{\fad(40,40)}se uma pessoa {\c&H4AD5FF&\fscx112\fscy112}só{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:37.63,0:00:37.72,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}é{\c&HFFFFFF&\fscx100\fscy100} boa porque tem
+Dialogue: 0,0:00:37.72,0:00:37.94,Cap,,0,0,0,,{\fad(40,40)}é {\c&H4AD5FF&\fscx112\fscy112}boa{\c&HFFFFFF&\fscx100\fscy100} porque tem
+Dialogue: 0,0:00:37.94,0:00:38.23,Cap,,0,0,0,,{\fad(40,40)}é boa {\c&H4AD5FF&\fscx112\fscy112}porque{\c&HFFFFFF&\fscx100\fscy100} tem
+Dialogue: 0,0:00:38.23,0:00:38.61,Cap,,0,0,0,,{\fad(40,40)}é boa porque {\c&H4AD5FF&\fscx112\fscy112}tem{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:38.41,0:00:38.65,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}medo{\c&HFFFFFF&\fscx100\fscy100} do inferno,
+Dialogue: 0,0:00:38.65,0:00:38.75,Cap,,0,0,0,,{\fad(40,40)}medo {\c&H4AD5FF&\fscx112\fscy112}do{\c&HFFFFFF&\fscx100\fscy100} inferno,
+Dialogue: 0,0:00:38.75,0:00:39.54,Cap,,0,0,0,,{\fad(40,40)}medo do {\c&H4AD5FF&\fscx112\fscy112}inferno,{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:39.39,0:00:39.83,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}ela{\c&HFFFFFF&\fscx100\fscy100} é realmente boa
+Dialogue: 0,0:00:39.83,0:00:40.03,Cap,,0,0,0,,{\fad(40,40)}ela {\c&H4AD5FF&\fscx112\fscy112}é{\c&HFFFFFF&\fscx100\fscy100} realmente boa
+Dialogue: 0,0:00:40.03,0:00:41.94,Cap,,0,0,0,,{\fad(40,40)}ela é {\c&H4AD5FF&\fscx112\fscy112}realmente{\c&HFFFFFF&\fscx100\fscy100} boa
+Dialogue: 0,0:00:41.94,0:00:42.68,Cap,,0,0,0,,{\fad(40,40)}ela é realmente {\c&H4AD5FF&\fscx112\fscy112}boa{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:42.48,0:00:43.37,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}ou{\c&HFFFFFF&\fscx100\fscy100} ela só está
+Dialogue: 0,0:00:43.37,0:00:43.59,Cap,,0,0,0,,{\fad(40,40)}ou {\c&H4AD5FF&\fscx112\fscy112}ela{\c&HFFFFFF&\fscx100\fscy100} só está
+Dialogue: 0,0:00:43.59,0:00:43.75,Cap,,0,0,0,,{\fad(40,40)}ou ela {\c&H4AD5FF&\fscx112\fscy112}só{\c&HFFFFFF&\fscx100\fscy100} está
+Dialogue: 0,0:00:43.75,0:00:44.23,Cap,,0,0,0,,{\fad(40,40)}ou ela só {\c&H4AD5FF&\fscx112\fscy112}está{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:44.03,0:00:44.21,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}com{\c&HFFFFFF&\fscx100\fscy100} medo de ser
+Dialogue: 0,0:00:44.21,0:00:44.57,Cap,,0,0,0,,{\fad(40,40)}com {\c&H4AD5FF&\fscx112\fscy112}medo{\c&HFFFFFF&\fscx100\fscy100} de ser
+Dialogue: 0,0:00:44.57,0:00:44.79,Cap,,0,0,0,,{\fad(40,40)}com medo {\c&H4AD5FF&\fscx112\fscy112}de{\c&HFFFFFF&\fscx100\fscy100} ser
+Dialogue: 0,0:00:44.79,0:00:45.10,Cap,,0,0,0,,{\fad(40,40)}com medo de {\c&H4AD5FF&\fscx112\fscy112}ser{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:44.90,0:00:45.85,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}punida{\c&HFFFFFF&\fscx100\fscy100} O ateu que
+Dialogue: 0,0:00:45.85,0:00:46.25,Cap,,0,0,0,,{\fad(40,40)}punida {\c&H4AD5FF&\fscx112\fscy112}O{\c&HFFFFFF&\fscx100\fscy100} ateu que
+Dialogue: 0,0:00:46.25,0:00:46.66,Cap,,0,0,0,,{\fad(40,40)}punida O {\c&H4AD5FF&\fscx112\fscy112}ateu{\c&HFFFFFF&\fscx100\fscy100} que
+Dialogue: 0,0:00:46.66,0:00:47.05,Cap,,0,0,0,,{\fad(40,40)}punida O ateu {\c&H4AD5FF&\fscx112\fscy112}que{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:46.85,0:00:47.06,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}faz{\c&HFFFFFF&\fscx100\fscy100} o bem,
+Dialogue: 0,0:00:47.06,0:00:47.23,Cap,,0,0,0,,{\fad(40,40)}faz {\c&H4AD5FF&\fscx112\fscy112}o{\c&HFFFFFF&\fscx100\fscy100} bem,
+Dialogue: 0,0:00:47.23,0:00:47.66,Cap,,0,0,0,,{\fad(40,40)}faz o {\c&H4AD5FF&\fscx112\fscy112}bem,{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:47.86,0:00:48.21,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}ele{\c&HFFFFFF&\fscx100\fscy100} faz sem esperar
+Dialogue: 0,0:00:48.21,0:00:48.39,Cap,,0,0,0,,{\fad(40,40)}ele {\c&H4AD5FF&\fscx112\fscy112}faz{\c&HFFFFFF&\fscx100\fscy100} sem esperar
+Dialogue: 0,0:00:48.39,0:00:48.65,Cap,,0,0,0,,{\fad(40,40)}ele faz {\c&H4AD5FF&\fscx112\fscy112}sem{\c&HFFFFFF&\fscx100\fscy100} esperar
+Dialogue: 0,0:00:48.65,0:00:49.23,Cap,,0,0,0,,{\fad(40,40)}ele faz sem {\c&H4AD5FF&\fscx112\fscy112}esperar{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:49.03,0:00:49.72,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}recompensa{\c&HFFFFFF&\fscx100\fscy100} no céu,
+Dialogue: 0,0:00:49.72,0:00:49.86,Cap,,0,0,0,,{\fad(40,40)}recompensa {\c&H4AD5FF&\fscx112\fscy112}no{\c&HFFFFFF&\fscx100\fscy100} céu,
+Dialogue: 0,0:00:49.86,0:00:50.32,Cap,,0,0,0,,{\fad(40,40)}recompensa no {\c&H4AD5FF&\fscx112\fscy112}céu,{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:50.58,0:00:50.71,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}sem{\c&HFFFFFF&\fscx100\fscy100} esperar perdão,
+Dialogue: 0,0:00:50.71,0:00:51.02,Cap,,0,0,0,,{\fad(40,40)}sem {\c&H4AD5FF&\fscx112\fscy112}esperar{\c&HFFFFFF&\fscx100\fscy100} perdão,
+Dialogue: 0,0:00:51.02,0:00:51.73,Cap,,0,0,0,,{\fad(40,40)}sem esperar {\c&H4AD5FF&\fscx112\fscy112}perdão,{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:51.98,0:00:52.13,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}sem{\c&HFFFFFF&\fscx100\fscy100} esperar nada em
+Dialogue: 0,0:00:52.13,0:00:52.53,Cap,,0,0,0,,{\fad(40,40)}sem {\c&H4AD5FF&\fscx112\fscy112}esperar{\c&HFFFFFF&\fscx100\fscy100} nada em
+Dialogue: 0,0:00:52.53,0:00:53.18,Cap,,0,0,0,,{\fad(40,40)}sem esperar {\c&H4AD5FF&\fscx112\fscy112}nada{\c&HFFFFFF&\fscx100\fscy100} em
+Dialogue: 0,0:00:53.18,0:00:53.93,Cap,,0,0,0,,{\fad(40,40)}sem esperar nada {\c&H4AD5FF&\fscx112\fscy112}em{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:53.73,0:00:54.40,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}troca,{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:54.49,0:00:54.73,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}ele{\c&HFFFFFF&\fscx100\fscy100} faz porque acha
+Dialogue: 0,0:00:54.73,0:00:54.96,Cap,,0,0,0,,{\fad(40,40)}ele {\c&H4AD5FF&\fscx112\fscy112}faz{\c&HFFFFFF&\fscx100\fscy100} porque acha
+Dialogue: 0,0:00:54.96,0:00:55.24,Cap,,0,0,0,,{\fad(40,40)}ele faz {\c&H4AD5FF&\fscx112\fscy112}porque{\c&HFFFFFF&\fscx100\fscy100} acha
+Dialogue: 0,0:00:55.24,0:00:55.73,Cap,,0,0,0,,{\fad(40,40)}ele faz porque {\c&H4AD5FF&\fscx112\fscy112}acha{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:55.53,0:00:56.41,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}certo{\c&HFFFFFF&\fscx100\fscy100} Isso não quer
+Dialogue: 0,0:00:56.41,0:00:56.81,Cap,,0,0,0,,{\fad(40,40)}certo {\c&H4AD5FF&\fscx112\fscy112}Isso{\c&HFFFFFF&\fscx100\fscy100} não quer
+Dialogue: 0,0:00:56.81,0:00:56.97,Cap,,0,0,0,,{\fad(40,40)}certo Isso {\c&H4AD5FF&\fscx112\fscy112}não{\c&HFFFFFF&\fscx100\fscy100} quer
+Dialogue: 0,0:00:56.97,0:00:57.32,Cap,,0,0,0,,{\fad(40,40)}certo Isso não {\c&H4AD5FF&\fscx112\fscy112}quer{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:57.12,0:00:57.46,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}dizer{\c&HFFFFFF&\fscx100\fscy100} que quem crê
+Dialogue: 0,0:00:57.46,0:00:57.70,Cap,,0,0,0,,{\fad(40,40)}dizer {\c&H4AD5FF&\fscx112\fscy112}que{\c&HFFFFFF&\fscx100\fscy100} quem crê
+Dialogue: 0,0:00:57.70,0:00:57.92,Cap,,0,0,0,,{\fad(40,40)}dizer que {\c&H4AD5FF&\fscx112\fscy112}quem{\c&HFFFFFF&\fscx100\fscy100} crê
+Dialogue: 0,0:00:57.92,0:00:58.54,Cap,,0,0,0,,{\fad(40,40)}dizer que quem {\c&H4AD5FF&\fscx112\fscy112}crê{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:58.34,0:00:58.79,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}é{\c&HFFFFFF&\fscx100\fscy100} pior,
+Dialogue: 0,0:00:58.79,0:00:59.28,Cap,,0,0,0,,{\fad(40,40)}é {\c&H4AD5FF&\fscx112\fscy112}pior,{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:59.46,0:00:59.59,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}não{\c&HFFFFFF&\fscx100\fscy100} é isso,
+Dialogue: 0,0:00:59.59,0:00:59.74,Cap,,0,0,0,,{\fad(40,40)}não {\c&H4AD5FF&\fscx112\fscy112}é{\c&HFFFFFF&\fscx100\fscy100} isso,
+Dialogue: 0,0:00:59.74,0:01:00.21,Cap,,0,0,0,,{\fad(40,40)}não é {\c&H4AD5FF&\fscx112\fscy112}isso,{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:00.43,0:01:00.66,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}quer{\c&HFFFFFF&\fscx100\fscy100} dizer que bondade
+Dialogue: 0,0:01:00.66,0:01:01.01,Cap,,0,0,0,,{\fad(40,40)}quer {\c&H4AD5FF&\fscx112\fscy112}dizer{\c&HFFFFFF&\fscx100\fscy100} que bondade
+Dialogue: 0,0:01:01.01,0:01:01.39,Cap,,0,0,0,,{\fad(40,40)}quer dizer {\c&H4AD5FF&\fscx112\fscy112}que{\c&HFFFFFF&\fscx100\fscy100} bondade
+Dialogue: 0,0:01:01.39,0:01:02.12,Cap,,0,0,0,,{\fad(40,40)}quer dizer que {\c&H4AD5FF&\fscx112\fscy112}bondade{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:01.92,0:01:02.12,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}não{\c&HFFFFFF&\fscx100\fscy100} tem dono,
+Dialogue: 0,0:01:02.12,0:01:02.32,Cap,,0,0,0,,{\fad(40,40)}não {\c&H4AD5FF&\fscx112\fscy112}tem{\c&HFFFFFF&\fscx100\fscy100} dono,
+Dialogue: 0,0:01:02.32,0:01:02.95,Cap,,0,0,0,,{\fad(40,40)}não tem {\c&H4AD5FF&\fscx112\fscy112}dono,{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:03.15,0:01:03.28,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}não{\c&HFFFFFF&\fscx100\fscy100} é da igreja,
+Dialogue: 0,0:01:03.28,0:01:03.39,Cap,,0,0,0,,{\fad(40,40)}não {\c&H4AD5FF&\fscx112\fscy112}é{\c&HFFFFFF&\fscx100\fscy100} da igreja,
+Dialogue: 0,0:01:03.39,0:01:03.46,Cap,,0,0,0,,{\fad(40,40)}não é {\c&H4AD5FF&\fscx112\fscy112}da{\c&HFFFFFF&\fscx100\fscy100} igreja,
+Dialogue: 0,0:01:03.46,0:01:04.17,Cap,,0,0,0,,{\fad(40,40)}não é da {\c&H4AD5FF&\fscx112\fscy112}igreja,{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:04.23,0:01:04.30,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}não{\c&HFFFFFF&\fscx100\fscy100} é do ateu,
+Dialogue: 0,0:01:04.30,0:01:04.43,Cap,,0,0,0,,{\fad(40,40)}não {\c&H4AD5FF&\fscx112\fscy112}é{\c&HFFFFFF&\fscx100\fscy100} do ateu,
+Dialogue: 0,0:01:04.43,0:01:04.48,Cap,,0,0,0,,{\fad(40,40)}não é {\c&H4AD5FF&\fscx112\fscy112}do{\c&HFFFFFF&\fscx100\fscy100} ateu,
+Dialogue: 0,0:01:04.48,0:01:05.14,Cap,,0,0,0,,{\fad(40,40)}não é do {\c&H4AD5FF&\fscx112\fscy112}ateu,{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:05.28,0:01:05.45,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}não{\c&HFFFFFF&\fscx100\fscy100} é de nenhuma
+Dialogue: 0,0:01:05.45,0:01:05.57,Cap,,0,0,0,,{\fad(40,40)}não {\c&H4AD5FF&\fscx112\fscy112}é{\c&HFFFFFF&\fscx100\fscy100} de nenhuma
+Dialogue: 0,0:01:05.57,0:01:05.63,Cap,,0,0,0,,{\fad(40,40)}não é {\c&H4AD5FF&\fscx112\fscy112}de{\c&HFFFFFF&\fscx100\fscy100} nenhuma
+Dialogue: 0,0:01:05.63,0:01:06.17,Cap,,0,0,0,,{\fad(40,40)}não é de {\c&H4AD5FF&\fscx112\fscy112}nenhuma{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:05.97,0:01:06.59,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}religião{\c&HFFFFFF&\fscx100\fscy100} Bondade é de
+Dialogue: 0,0:01:06.59,0:01:07.66,Cap,,0,0,0,,{\fad(40,40)}religião {\c&H4AD5FF&\fscx112\fscy112}Bondade{\c&HFFFFFF&\fscx100\fscy100} é de
+Dialogue: 0,0:01:07.66,0:01:07.77,Cap,,0,0,0,,{\fad(40,40)}religião Bondade {\c&H4AD5FF&\fscx112\fscy112}é{\c&HFFFFFF&\fscx100\fscy100} de
+Dialogue: 0,0:01:07.77,0:01:08.03,Cap,,0,0,0,,{\fad(40,40)}religião Bondade é {\c&H4AD5FF&\fscx112\fscy112}de{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:07.83,0:01:08.01,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}quem{\c&HFFFFFF&\fscx100\fscy100} pratica Você pode
+Dialogue: 0,0:01:08.01,0:01:08.54,Cap,,0,0,0,,{\fad(40,40)}quem {\c&H4AD5FF&\fscx112\fscy112}pratica{\c&HFFFFFF&\fscx100\fscy100} Você pode
+Dialogue: 0,0:01:08.54,0:01:09.30,Cap,,0,0,0,,{\fad(40,40)}quem pratica {\c&H4AD5FF&\fscx112\fscy112}Você{\c&HFFFFFF&\fscx100\fscy100} pode
+Dialogue: 0,0:01:09.30,0:01:09.88,Cap,,0,0,0,,{\fad(40,40)}quem pratica Você {\c&H4AD5FF&\fscx112\fscy112}pode{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:09.68,0:01:09.88,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}não{\c&HFFFFFF&\fscx100\fscy100} acreditar em Deus
+Dialogue: 0,0:01:09.88,0:01:10.39,Cap,,0,0,0,,{\fad(40,40)}não {\c&H4AD5FF&\fscx112\fscy112}acreditar{\c&HFFFFFF&\fscx100\fscy100} em Deus
+Dialogue: 0,0:01:10.39,0:01:10.59,Cap,,0,0,0,,{\fad(40,40)}não acreditar {\c&H4AD5FF&\fscx112\fscy112}em{\c&HFFFFFF&\fscx100\fscy100} Deus
+Dialogue: 0,0:01:10.59,0:01:11.05,Cap,,0,0,0,,{\fad(40,40)}não acreditar em {\c&H4AD5FF&\fscx112\fscy112}Deus{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:10.85,0:01:11.37,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}e{\c&HFFFFFF&\fscx100\fscy100} ainda sim ter
+Dialogue: 0,0:01:11.37,0:01:11.61,Cap,,0,0,0,,{\fad(40,40)}e {\c&H4AD5FF&\fscx112\fscy112}ainda{\c&HFFFFFF&\fscx100\fscy100} sim ter
+Dialogue: 0,0:01:11.61,0:01:11.86,Cap,,0,0,0,,{\fad(40,40)}e ainda {\c&H4AD5FF&\fscx112\fscy112}sim{\c&HFFFFFF&\fscx100\fscy100} ter
+Dialogue: 0,0:01:11.86,0:01:12.26,Cap,,0,0,0,,{\fad(40,40)}e ainda sim {\c&H4AD5FF&\fscx112\fscy112}ter{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:12.06,0:01:12.95,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}compaixão,{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:12.88,0:01:13.28,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}ter{\c&HFFFFFF&\fscx100\fscy100} respeito,
+Dialogue: 0,0:01:13.28,0:01:14.19,Cap,,0,0,0,,{\fad(40,40)}ter {\c&H4AD5FF&\fscx112\fscy112}respeito,{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:14.28,0:01:14.57,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}ter{\c&HFFFFFF&\fscx100\fscy100} honestidade e você
+Dialogue: 0,0:01:14.57,0:01:15.34,Cap,,0,0,0,,{\fad(40,40)}ter {\c&H4AD5FF&\fscx112\fscy112}honestidade{\c&HFFFFFF&\fscx100\fscy100} e você
+Dialogue: 0,0:01:15.34,0:01:15.90,Cap,,0,0,0,,{\fad(40,40)}ter honestidade {\c&H4AD5FF&\fscx112\fscy112}e{\c&HFFFFFF&\fscx100\fscy100} você
+Dialogue: 0,0:01:15.90,0:01:16.30,Cap,,0,0,0,,{\fad(40,40)}ter honestidade e {\c&H4AD5FF&\fscx112\fscy112}você{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:16.10,0:01:16.43,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}pode{\c&HFFFFFF&\fscx100\fscy100} acreditar em Deus
+Dialogue: 0,0:01:16.43,0:01:16.97,Cap,,0,0,0,,{\fad(40,40)}pode {\c&H4AD5FF&\fscx112\fscy112}acreditar{\c&HFFFFFF&\fscx100\fscy100} em Deus
+Dialogue: 0,0:01:16.97,0:01:17.14,Cap,,0,0,0,,{\fad(40,40)}pode acreditar {\c&H4AD5FF&\fscx112\fscy112}em{\c&HFFFFFF&\fscx100\fscy100} Deus
+Dialogue: 0,0:01:17.14,0:01:17.57,Cap,,0,0,0,,{\fad(40,40)}pode acreditar em {\c&H4AD5FF&\fscx112\fscy112}Deus{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:17.37,0:01:18.01,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}e{\c&HFFFFFF&\fscx100\fscy100} não ter nada
+Dialogue: 0,0:01:18.01,0:01:18.12,Cap,,0,0,0,,{\fad(40,40)}e {\c&H4AD5FF&\fscx112\fscy112}não{\c&HFFFFFF&\fscx100\fscy100} ter nada
+Dialogue: 0,0:01:18.12,0:01:18.35,Cap,,0,0,0,,{\fad(40,40)}e não {\c&H4AD5FF&\fscx112\fscy112}ter{\c&HFFFFFF&\fscx100\fscy100} nada
+Dialogue: 0,0:01:18.35,0:01:18.77,Cap,,0,0,0,,{\fad(40,40)}e não ter {\c&H4AD5FF&\fscx112\fscy112}nada{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:18.57,0:01:18.95,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}disso{\c&HFFFFFF&\fscx100\fscy100} Final,
+Dialogue: 0,0:01:18.95,0:01:19.90,Cap,,0,0,0,,{\fad(40,40)}disso {\c&H4AD5FF&\fscx112\fscy112}Final,{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:20.37,0:01:20.77,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}Deus{\c&HFFFFFF&\fscx100\fscy100} não vai olhar
+Dialogue: 0,0:01:20.77,0:01:21.39,Cap,,0,0,0,,{\fad(40,40)}Deus {\c&H4AD5FF&\fscx112\fscy112}não{\c&HFFFFFF&\fscx100\fscy100} vai olhar
+Dialogue: 0,0:01:21.39,0:01:21.59,Cap,,0,0,0,,{\fad(40,40)}Deus não {\c&H4AD5FF&\fscx112\fscy112}vai{\c&HFFFFFF&\fscx100\fscy100} olhar
+Dialogue: 0,0:01:21.59,0:01:22.15,Cap,,0,0,0,,{\fad(40,40)}Deus não vai {\c&H4AD5FF&\fscx112\fscy112}olhar{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:21.95,0:01:22.26,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}para{\c&HFFFFFF&\fscx100\fscy100} a sua religião,
+Dialogue: 0,0:01:22.26,0:01:22.41,Cap,,0,0,0,,{\fad(40,40)}para {\c&H4AD5FF&\fscx112\fscy112}a{\c&HFFFFFF&\fscx100\fscy100} sua religião,
+Dialogue: 0,0:01:22.41,0:01:22.50,Cap,,0,0,0,,{\fad(40,40)}para a {\c&H4AD5FF&\fscx112\fscy112}sua{\c&HFFFFFF&\fscx100\fscy100} religião,
+Dialogue: 0,0:01:22.50,0:01:23.26,Cap,,0,0,0,,{\fad(40,40)}para a sua {\c&H4AD5FF&\fscx112\fscy112}religião,{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:23.32,0:01:23.83,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}ele{\c&HFFFFFF&\fscx100\fscy100} vai olhar para
+Dialogue: 0,0:01:23.83,0:01:23.95,Cap,,0,0,0,,{\fad(40,40)}ele {\c&H4AD5FF&\fscx112\fscy112}vai{\c&HFFFFFF&\fscx100\fscy100} olhar para
+Dialogue: 0,0:01:23.95,0:01:24.30,Cap,,0,0,0,,{\fad(40,40)}ele vai {\c&H4AD5FF&\fscx112\fscy112}olhar{\c&HFFFFFF&\fscx100\fscy100} para
+Dialogue: 0,0:01:24.30,0:01:24.77,Cap,,0,0,0,,{\fad(40,40)}ele vai olhar {\c&H4AD5FF&\fscx112\fscy112}para{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:24.57,0:01:24.72,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}os{\c&HFFFFFF&\fscx100\fscy100} seus atos,
+Dialogue: 0,0:01:24.72,0:01:24.92,Cap,,0,0,0,,{\fad(40,40)}os {\c&H4AD5FF&\fscx112\fscy112}seus{\c&HFFFFFF&\fscx100\fscy100} atos,
+Dialogue: 0,0:01:24.92,0:01:25.77,Cap,,0,0,0,,{\fad(40,40)}os seus {\c&H4AD5FF&\fscx112\fscy112}atos,{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:25.81,0:01:26.17,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}vai{\c&HFFFFFF&\fscx100\fscy100} olhar para quem
+Dialogue: 0,0:01:26.17,0:01:26.52,Cap,,0,0,0,,{\fad(40,40)}vai {\c&H4AD5FF&\fscx112\fscy112}olhar{\c&HFFFFFF&\fscx100\fscy100} para quem
+Dialogue: 0,0:01:26.52,0:01:27.06,Cap,,0,0,0,,{\fad(40,40)}vai olhar {\c&H4AD5FF&\fscx112\fscy112}para{\c&HFFFFFF&\fscx100\fscy100} quem
+Dialogue: 0,0:01:27.06,0:01:27.50,Cap,,0,0,0,,{\fad(40,40)}vai olhar para {\c&H4AD5FF&\fscx112\fscy112}quem{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:27.30,0:01:27.68,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}você{\c&HFFFFFF&\fscx100\fscy100} foi quando ninguém
+Dialogue: 0,0:01:27.68,0:01:28.28,Cap,,0,0,0,,{\fad(40,40)}você {\c&H4AD5FF&\fscx112\fscy112}foi{\c&HFFFFFF&\fscx100\fscy100} quando ninguém
+Dialogue: 0,0:01:28.28,0:01:28.70,Cap,,0,0,0,,{\fad(40,40)}você foi {\c&H4AD5FF&\fscx112\fscy112}quando{\c&HFFFFFF&\fscx100\fscy100} ninguém
+Dialogue: 0,0:01:28.70,0:01:29.55,Cap,,0,0,0,,{\fad(40,40)}você foi quando {\c&H4AD5FF&\fscx112\fscy112}ninguém{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:29.35,0:01:29.77,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}estava{\c&HFFFFFF&\fscx100\fscy100} vendo Abraços,
+Dialogue: 0,0:01:29.77,0:01:30.60,Cap,,0,0,0,,{\fad(40,40)}estava {\c&H4AD5FF&\fscx112\fscy112}vendo{\c&HFFFFFF&\fscx100\fscy100} Abraços,
+Dialogue: 0,0:01:30.60,0:01:31.27,Cap,,0,0,0,,{\fad(40,40)}estava vendo {\c&H4AD5FF&\fscx112\fscy112}Abraços,{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:01:31.51,0:01:31.76,Cap,,0,0,0,,{\fad(40,40)}{\c&H4AD5FF&\fscx112\fscy112}fiquem{\c&HFFFFFF&\fscx100\fscy100} com Deus
+Dialogue: 0,0:01:31.76,0:01:31.93,Cap,,0,0,0,,{\fad(40,40)}fiquem {\c&H4AD5FF&\fscx112\fscy112}com{\c&HFFFFFF&\fscx100\fscy100} Deus
+Dialogue: 0,0:01:31.93,0:01:32.35,Cap,,0,0,0,,{\fad(40,40)}fiquem com {\c&H4AD5FF&\fscx112\fscy112}Deus{\c&HFFFFFF&\fscx100\fscy100}
+Dialogue: 1,0:00:00.00,0:00:03.20,Hook,,0,0,0,,{\an5\pos(360,250)\fad(300,500)\t(0,3200,\fscx106\fscy106)}SER ATEU NÃO SIGNIFICA\N{\c&H4AD5FF&}SER UMA PESSOA RUIM
